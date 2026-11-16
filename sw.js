@@ -1,5 +1,5 @@
 // Steel Fang offline support: stores the game so it opens without internet after the first visit.
-const CACHE = 'steel-fang-v7';
+const CACHE = 'steel-fang-v9';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
