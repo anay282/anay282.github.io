@@ -1,5 +1,5 @@
 // Steel Fang offline support: stores the game so it opens without internet after the first visit.
-const CACHE = 'steel-fang-v16';
+const CACHE = 'steel-fang-v17';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -36,6 +36,11 @@ self.addEventListener('fetch', (event) => {
         new Promise((_, reject) => setTimeout(reject, 4000))
       ]).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
+    return;
+  }
+  // Settings and sign-in files: always try the internet first, so changes show straight away.
+  if (/firebase-config\.js$|cloud\.js$/.test(new URL(req.url).pathname)) {
+    event.respondWith(fetch(req).then((res) => save(req, res)).catch(() => caches.match(req)));
     return;
   }
   // Icons and other files: use the saved copy, and refresh it in the background.
