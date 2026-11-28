@@ -1,5 +1,5 @@
 // Steel Fang offline support: stores the game so it opens without internet after the first visit.
-const CACHE = 'steel-fang-v9';
+const CACHE = 'steel-fang-v16';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -14,18 +14,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function save(req, res) {
+  if (res && res.ok && new URL(req.url).origin === self.location.origin) {
+    const copy = res.clone();
+    caches.open(CACHE).then((cache) => cache.put(req, copy));
+  }
+  return res;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Google sign-in and cloud saves go straight to Google, never through the offline copy.
+  if (new URL(req.url).origin !== self.location.origin) return;
+  // The game page itself: get the newest version from the internet first, so updates show on the first reload.
+  // With no internet (or a very slow one), use the saved copy.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      Promise.race([
+        fetch(req).then((res) => save(req, res)),
+        new Promise((_, reject) => setTimeout(reject, 4000))
+      ]).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+  // Icons and other files: use the saved copy, and refresh it in the background.
   event.respondWith(
     caches.match(req).then((hit) => {
-      const net = fetch(req).then((res) => {
-        if (res && (res.ok || res.type === 'opaque')) {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      }).catch(() => hit || caches.match('./index.html'));
+      const net = fetch(req).then((res) => save(req, res)).catch(() => hit);
       return hit || net;
     })
   );

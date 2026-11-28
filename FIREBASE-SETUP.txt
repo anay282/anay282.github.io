@@ -1,0 +1,81 @@
+STEEL FANG – TURN ON "SIGN IN WITH GOOGLE" (CLOUD SAVE)
+=======================================================
+Free. Takes about 15 minutes. Do it on your iMac in Chrome or Safari.
+You need a Google account (your Gmail).
+
+PART 1 – MAKE THE FIREBASE PROJECT
+1. Go to  https://console.firebase.google.com  and sign in with Google.
+2. Click "Create a project" (or "Add project").
+3. Name it:  steel-fang   → Continue.
+4. Turn OFF "Google Analytics" → Create project → Continue.
+
+PART 2 – TURN ON GOOGLE SIGN-IN
+5. In the left menu: Build → Authentication → "Get started".
+6. Click the "Sign-in method" tab → click "Google".
+7. Turn the switch ON. Pick your email as "Project support email". Click Save.
+8. Click the "Settings" tab (still in Authentication) → "Authorized domains" → "Add domain".
+   Type exactly:   anay282.github.io    → Add.
+
+PART 3 – MAKE THE CLOUD SAVE STORAGE
+9.  Left menu: Build → Firestore Database → "Create database".
+10. Location: choose  asia-south1 (Mumbai)  → Next.
+11. Choose "Start in production mode" → Create. Wait until it finishes.
+12. Click the "Rules" tab. Delete everything in the box and paste this:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v','rev','at','save'])
+        && request.resource.data.save is string
+        && request.resource.data.save.size() < 200000;
+    }
+  }
+}
+
+13. Click "Publish".
+    (These rules mean: each player can only read and change their own save.)
+
+PART 4 – CONNECT THE GAME
+14. Click the gear icon next to "Project Overview" (top left) → "Project settings".
+15. Scroll down to "Your apps" → click the  </>  (Web) icon.
+16. App nickname:  Steel Fang  → do NOT tick "Firebase Hosting" → "Register app".
+17. You will see code. Find the part that looks like this:
+
+    const firebaseConfig = {
+      apiKey: "AIza....",
+      authDomain: "steel-fang-xxxxx.firebaseapp.com",
+      projectId: "steel-fang-xxxxx",
+      storageBucket: "...",
+      messagingSenderId: "...",
+      appId: "1:....:web:...."
+    };
+
+    Copy ONLY that part (from "const firebaseConfig" to "};").
+    You do NOT need the "import" lines or "npm install".
+18. On GitHub, open your repository → click  firebase-config.js  → pencil icon (Edit).
+19. Delete the lines from "const firebaseConfig = {" down to "};"
+    and paste what you copied in their place. Click "Commit changes".
+    (Or just send that part to Claude and Claude will put it in for you.
+     These values are not secret, so it is safe to share them.)
+20. Open sw.js on GitHub → pencil → add 1 to the number on line 2 → Commit.
+21. Wait 2 minutes, open https://anay282.github.io , reload twice.
+    You should now see a "Sign in to save" button next to Shop.
+
+TEST IT
+- Tap "Sign in to save" → "Sign in with Google" → choose your account.
+- The button changes to ☁ and your first name.
+- Open the game on another device (phone, iPad), sign in with the same Google account:
+  your coins, gems and tanks appear there.
+
+IF SOMETHING GOES WRONG
+- "This website is not yet allowed in Firebase"  → redo step 8 (Authorized domains).
+- "Your browser blocked the Google window"        → allow pop-ups for anay282.github.io.
+- On iPhone/iPad, if sign-in does nothing inside the home-screen app, open the game in Safari, sign in there once, then use the app.
+- No "Sign in to save" button at all → check step 19: the pasted text must start with  const firebaseConfig = {  and end with  };
+
+COST
+Firebase's free "Spark" plan is enough for a small game: tens of thousands of saves per day.
+Firebase never charges you unless you upgrade to the paid plan yourself.
