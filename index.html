@@ -2,16 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12140e">
-<meta name="description" content="Steel Fang: top-down tank battle by Anay Tripathi. AI wingmen, air strikes, upgrades, bosses, solo, co-op and versus.">
+<title>Steel Fang – Free 3D Tank Battle Game by Anay Tripathi</title>
+<meta name="description" content="Steel Fang is a free 3D tank battle game you play in your browser. 17 tanks, 30 cannons, 15 enemy types, Base Defense and Capture Zone missions, AI wingmen, air strikes, daily events, solo, 2-player co-op and versus. Made by Anay Tripathi.">
+<meta name="keywords" content="tank game, free tank game, 3D tank battle, browser game, 2 player tank game, Steel Fang, Anay Tripathi">
+<meta name="author" content="Anay Tripathi">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://anay282.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steel Fang">
+<meta property="og:title" content="Steel Fang – Free 3D Tank Battle Game">
+<meta property="og:description" content="17 tanks, 30 cannons, AI wingmen, air strikes and boss battles. Play free in your browser, solo or with a friend.">
+<meta property="og:url" content="https://anay282.github.io/">
+<meta property="og:image" content="https://anay282.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steel Fang tanks battling in 3D">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steel Fang – Free 3D Tank Battle Game">
+<meta name="twitter:description" content="17 tanks, 30 cannons, AI wingmen, air strikes and boss battles. Play free in your browser.">
+<meta name="twitter:image" content="https://anay282.github.io/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Steel Fang","url":"https://anay282.github.io/","image":"https://anay282.github.io/og-image.png","description":"Free 3D tank battle game in the browser with 17 tanks, 30 cannons, AI wingmen, air strikes, bosses, daily events, solo, co-op and versus modes.","author":{"@type":"Person","name":"Anay Tripathi"},"genre":["Action","Shooter","Strategy"],"gamePlatform":["Web browser","Android","iOS","Windows","macOS"],"applicationCategory":"Game","operatingSystem":"Any","playMode":["SinglePlayer","CoOp","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script src="firebase-config.js"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Steel Fang Tanks</title>
 <meta name="author" content="Anay Tripathi">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +160,53 @@ kbd{font:600 11px var(--f-ui);border:1px solid var(--line);border-bottom-width:2
 .btn[disabled]{opacity:.55;cursor:default;filter:none}
 .sel{width:100%;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);font:600 14px var(--f-ui);padding:9px 10px;border-radius:2px}
 .panel.wide{width:min(100%,1040px)}
+.linkbtn{background:none;border:0;padding:0;color:var(--amber);font:inherit;text-decoration:underline;cursor:pointer}
+.mtabs button{position:relative}
+.mtabs .dot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.guide{display:grid;gap:20px}
+.evmini{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:left;background:linear-gradient(135deg,#2a2f1f,#1f2318);border:1px solid #556b3a;color:var(--ink);font:600 14px var(--f-ui);padding:10px 12px;cursor:pointer}
+.evmini .tag{margin:0}.evmini .go{margin-left:auto;color:var(--amber);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tstats{display:grid;gap:5px;background:#11130d;border:1px solid var(--line);padding:8px 10px}
+.tstats .sbar{grid-template-columns:86px 1fr 34px}.tstats .sbar em{font-style:normal;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.paydone{display:grid;gap:8px;background:var(--panel-2);border:1px solid var(--line);padding:12px}
+.paydone .row{display:flex;gap:8px;flex-wrap:wrap}.paydone input{flex:1 1 180px;min-width:0;background:#0b0c08;color:var(--ink);border:1px solid var(--line);font:600 16px var(--f-ui);padding:9px 10px;letter-spacing:.08em}
+.backup textarea{width:100%}
+.redeem h3{margin:8px 0 0;font-size:15px}
+.updbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;background:var(--amber);color:#14160f;border:0;font:700 14px var(--f-ui);padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+.foot a{color:inherit}
+.stats.more{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.stats.more .num{font-size:20px}
+.deploy{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:12px 0 4px;background:linear-gradient(180deg,rgba(20,22,15,0),var(--panel) 30%)}
+.deploy .btn{flex:1}
+.coach{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 128px);transform:translateX(-50%);z-index:40;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(520px,calc(100% - 32px));background:rgba(14,16,10,.88);border:1px solid var(--amber);padding:8px 12px;font:600 14px var(--f-ui);color:var(--ink);text-align:center;pointer-events:none}
+.coach .linkbtn{pointer-events:auto;padding:4px 6px}
+@media (max-width:560px){.coach{font-size:13px;top:calc(env(safe-area-inset-top,0px) + 118px)}}
+.coach .tag{font-size:10px;padding:2px 6px}
+@media (max-height:520px){.coach{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);max-width:44%;font-size:12px;padding:6px 10px}}
+.coach .tag{margin:0}
+.ctlpick{margin-bottom:4px}
+.credits{display:grid;gap:8px}.credits p{margin:0}
+.hist{margin:0;padding-left:18px;display:grid;gap:4px}
+.cloudbox{display:grid;gap:8px;background:#16202a;border:1px solid #3e6578;padding:12px;margin-bottom:14px}.cloudbox h3{margin:0}.cloudbox p{margin:0}
+.cpick{position:fixed;inset:0;z-index:80;background:rgba(8,9,6,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.cpick[hidden]{display:none}
+.cpin{background:var(--panel);border:1px solid var(--line);padding:20px;max-width:560px;width:100%;display:grid;gap:12px}.cpin h2{margin:0;font-size:20px}.cpin p{margin:0}
+.cpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:480px){.cpgrid{grid-template-columns:1fr}}
+.cpopt{display:grid;gap:6px;text-align:left;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);padding:14px;font:500 14px var(--f-ui);cursor:pointer}
+.cpopt:hover,.cpopt:focus-visible{border-color:var(--amber)}.cpopt b{font-size:16px;color:var(--amber)}.cpopt span{color:var(--dim);white-space:pre-line}
+.range{width:100%;accent-color:var(--amber)}
+.tsec{margin:18px 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.wkshop{display:grid;gap:12px}.wkrows{display:grid;gap:8px}
+.wkrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:var(--panel-2);border:1px solid var(--line);padding:10px 12px}
+.wkrow b{display:block}.wkrow .hint{margin:2px 0 0;display:block}
+.pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border:1px solid var(--line);background:#11130d}.pips i.on{background:var(--amber);border-color:var(--amber)}
+.maxed{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.wkrow{grid-template-columns:1fr auto}.wkrow .btn,.wkrow .maxed{grid-column:1/-1}}
+.nudge{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#1d2a33;border:1px solid #3e6578;padding:8px 12px;margin:0}
+.install{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.install .hint{margin:0}
+.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.grow .sel{flex:1 1 100%;min-width:0}.grow .btn{flex:1 1 100%;white-space:normal}
+.tprev{height:104px;background:#11130d;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.tprev svg{width:190px;height:96px}
+.ver{margin:4px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .shophead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
 .shophead .wallet{flex:1 1 320px;max-width:520px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -188,6 +257,8 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .pidline b{color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.12em}
 #redeemMsg{margin:0;color:var(--ink);min-height:1.4em;line-height:1.5}
 .redeem{display:grid;gap:10px;max-width:640px}
+.hint.safe{border-left:3px solid var(--ok);padding:6px 10px;background:rgba(143,194,90,.08);color:var(--ink)}
+.tamper{margin:0;border-left:3px solid var(--bad);padding:8px 12px;background:rgba(226,85,59,.1);font-size:13px;line-height:1.45}
 
 .event{display:grid;gap:12px;padding:16px;background:linear-gradient(135deg,#2a2f1f,#1f2318);border:1px solid #556b3a;position:relative}
 .event.fest{background:linear-gradient(135deg,#3a2a12,#2a1d14);border-color:var(--amber)}
@@ -254,6 +325,19 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
   <div class="buffs" id="buffs1"></div>
   <div class="buffs" id="buffs2"></div>
   <div id="toast" hidden></div>
+  <div class="cpick" id="cloudPick" role="dialog" aria-modal="true" aria-labelledby="cpTitle" hidden>
+    <div class="cpin">
+      <h2 id="cpTitle">Which progress do you want to keep?</h2>
+      <p class="hint">This account already has a cloud save, and this device has different progress. Choose one. The other one is replaced.</p>
+      <div class="cpgrid">
+        <button class="cpopt" id="cpCloud" type="button"><b>Cloud save</b><span id="cpCloudTxt"></span></button>
+        <button class="cpopt" id="cpLocal" type="button"><b>This device</b><span id="cpLocalTxt"></span></button>
+      </div>
+      <button class="linkbtn" id="cpCancel" type="button">Decide later (stay signed out)</button>
+    </div>
+  </div>
+  <div id="coach" class="coach" role="status" hidden><span class="tag">Tutorial</span><b id="coachTxt"></b><button class="linkbtn" id="coachSkip" type="button">Skip</button></div>
+  <button id="updBar" class="updbar" type="button" hidden>New version of Steel Fang is ready. Tap to update</button>
   <div id="banner" hidden><div id="b1"></div><div id="b2"></div></div>
 
   <section id="menu" class="overlay">
@@ -264,19 +348,29 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
           <div class="tag">Tanks · wingmen · air support</div>
           <h1>Steel Fang</h1>
           <p class="credit">Made by <span>Anay Tripathi</span></p>
-          <p class="lead">Lead a tank squad across five battlefields. AI crews hunt you, flank, dodge and lead their shots. Pick a tank class, upgrade between waves, call in bombers, set off barrels and take down the Behemoth every fifth wave. Play solo, with a friend, or against them.</p>
+          <p class="ver">Version 16 · 17 tanks · 3 game objectives · 15 enemy types · 3 bosses</p>
+          <p class="lead">Lead a tank squad, call in air strikes and beat the Behemoth every fifth wave. Solo, co-op or versus.</p>
         </div>
-        <div class="wallet"><span class="wl"><i class="coin"></i><b id="wCoins">0</b>coins</span><span class="wl"><i class="gem"></i><b id="wGems">0</b>gems</span><button class="btn small" id="btnShop">Shop</button></div>
-        <div class="event" id="evCard">
-          <div class="evhead"><div><div class="tag" id="evTag">Today’s event</div><h3 id="evName">Event</h3></div><span class="evrw" id="evRw"></span></div>
-          <p class="hint" id="evDesc"></p>
+        <p class="nudge" id="bkNudge" hidden><span>Keep your gems and tanks safe, even if you change phones.</span><button class="linkbtn" id="btnBkNudge" type="button">Make a backup code</button></p>
+        <p class="tamper" id="tamperNote" hidden>Your coins, gems and cannons were reset because the saved game was changed outside Steel Fang.</p>
+        <div class="wallet" role="group" aria-label="Your wallet"><span class="wl"><i class="coin" aria-hidden="true"></i><b id="wCoins">0</b> <span>coins</span></span><span class="wl"><i class="gem" aria-hidden="true"></i><b id="wGems">0</b> <span>gems</span></span><button class="btn small" id="btnShop">Shop</button><button class="btn ghost small" id="btnCloud" type="button" hidden>Sign in to save</button></div>
+        <div class="seg mtabs" role="tablist" aria-label="Menu sections">
+          <button role="tab" id="mtbBattle" data-mt="battle" aria-controls="mtBattle">Battle</button>
+          <button role="tab" id="mtbEvents" data-mt="events" aria-controls="mtEvents">Events<i class="dot" id="evDot" hidden></i></button>
+          <button role="tab" id="mtbSettings" data-mt="settings" aria-controls="mtSettings">Settings</button>
+          <button role="tab" id="mtbGuide" data-mt="guide" aria-controls="mtGuide">How to play</button>
+        </div>
+        <button class="evmini" id="evMini" data-mtab="battle" type="button"><span class="tag">Today</span> <b id="evMiniName">Event</b> <span id="evMiniRw"></span><span class="go">Details</span></button>
+        <div class="event" id="evCard" data-mtab="events" role="tabpanel" aria-labelledby="mtbEvents">
+          <div class="evhead"><div><div class="tag" id="evTag">Today’s event</div><h3 id="evName">Daily event</h3></div><span class="evrw" id="evRw"></span></div>
+          <p class="hint" id="evDesc">A new event every day with bonus rewards, plus daily challenges and a login streak.</p>
           <div class="evgrid">
             <div class="evbox"><div class="lbl">Daily challenges</div><ul class="chl" id="evCh"></ul></div>
             <div class="evbox"><div class="lbl">Daily login streak</div><div class="streak" id="evStreak"></div><button class="btn small" id="btnLogin">Collect</button></div>
           </div>
           <div class="evnext" id="evNext"></div>
         </div>
-        <div class="setup">
+        <div class="setup" id="mtBattle" data-mtab="battle" role="tabpanel" aria-labelledby="mtbBattle">
           <div class="sub">Battle</div>
           <div class="field">
             <div class="lbl">Mode</div>
@@ -286,6 +380,20 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
               <button id="mVersus" data-m="versus">2P Versus</button>
             </div>
             <p class="hint" id="modeHint"></p>
+          </div>
+          <div class="field" id="fairField">
+            <div class="lbl">Fair fight</div>
+            <div class="seg" role="group" aria-label="Fair fight"><button id="fairOn" data-fair="1">On</button><button id="fairOff" data-fair="0">Off</button></div>
+            <p class="hint">On: both players drive the same Striker with no bought upgrades, so skill decides the winner, not gems.</p>
+          </div>
+          <div class="field" id="objField">
+            <div class="lbl">Objective</div>
+            <div class="seg" role="group" aria-label="Objective">
+              <button id="oSurvival" data-o="survival">Survival</button>
+              <button id="oDefend" data-o="defend">Base Defense</button>
+              <button id="oCapture" data-o="capture">Capture Zone</button>
+            </div>
+            <p class="hint" id="objHint"></p>
           </div>
           <div class="field">
             <div class="lbl" id="squadLbl">AI wingmen on your team</div>
@@ -304,29 +412,25 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
           </div>
           <div class="sub">Loadout</div>
           <div class="field">
-            <div class="lbl" id="c0Lbl">Your tank</div>
-            <div class="seg" role="group" aria-label="Player 1 tank">
-              <button id="c0Striker" data-c0="striker">Striker</button>
-              <button id="c0Raptor" data-c0="raptor">Raptor</button>
-              <button id="c0Mammoth" data-c0="mammoth">Mammoth</button>
-              <button id="c0Lancer" data-c0="lancer">Lancer</button>
-            </div>
+            <label class="lbl" id="c0Lbl" for="tk0">Your tank</label>
+            <div class="grow"><select class="sel" id="tk0"></select><button class="btn ghost small" id="btnGarage">Get tanks</button></div>
             <p class="hint" id="c0Hint"></p>
+            <div class="tstats" id="c0Stats" aria-label="Player 1 tank stats"></div>
             <label class="lbl" for="cn0" id="cn0Lbl">Cannon</label>
             <select class="sel" id="cn0"></select>
+            <p class="hint" id="cn0Hint"></p>
           </div>
           <div class="field" id="c1Field">
-            <div class="lbl">Player 2 tank</div>
-            <div class="seg" role="group" aria-label="Player 2 tank">
-              <button id="c1Striker" data-c1="striker">Striker</button>
-              <button id="c1Raptor" data-c1="raptor">Raptor</button>
-              <button id="c1Mammoth" data-c1="mammoth">Mammoth</button>
-              <button id="c1Lancer" data-c1="lancer">Lancer</button>
-            </div>
+            <label class="lbl" for="tk1">Player 2 tank</label>
+            <select class="sel" id="tk1"></select>
             <p class="hint" id="c1Hint"></p>
+            <div class="tstats" id="c1Stats" aria-label="Player 2 tank stats"></div>
             <label class="lbl" for="cn1">Player 2 cannon</label>
             <select class="sel" id="cn1"></select>
+            <p class="hint" id="cn1Hint"></p>
           </div>
+        </div>
+        <div class="setup" id="mtSettings" data-mtab="settings" role="tabpanel" aria-labelledby="mtbSettings" hidden>
           <div class="sub">Controls</div>
           <div class="field">
             <div class="lbl">Turret aiming</div>
@@ -335,6 +439,9 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
               <button data-aim="manual">Manual</button>
             </div>
             <p class="hint" id="aimHint"></p>
+            <div id="afField"><div class="lbl">Auto-fire with manual aiming</div>
+            <div class="seg" role="group" aria-label="Auto-fire"><button data-af="0">Off</button><button data-af="1">On</button></div>
+            <p class="hint">On: you aim, and the cannon fires by itself whenever it points at an enemy. Saves your fingers.</p></div>
           </div>
           <div class="field">
             <div class="lbl">Steering on phones and tablets</div>
@@ -362,29 +469,73 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
             </div>
             <p class="hint">Ultra renders at full screen sharpness with weather and lighting. Smooth is for older phones. Press <kbd>M</kbd> to hide the minimap.</p>
           </div>
+          <div class="field">
+            <div class="lbl">Auto quality</div>
+            <div class="seg" role="group" aria-label="Auto quality"><button id="aqOn" data-aq="1">On</button><button id="aqOff" data-aq="0">Off</button></div>
+            <p class="hint">Lowers the graphics by itself if the game starts to stutter.</p>
+          </div>
+          <div class="field">
+            <label class="lbl" for="volIn">Volume <span id="volTxt"></span></label>
+            <input type="range" id="volIn" min="0" max="100" step="5" class="range">
+            <p class="hint">Sound effects and music together. The speaker button in battle mutes everything.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Screen shake</div>
+            <div class="seg" role="group" aria-label="Screen shake"><button data-shk="1">On</button><button data-shk="0">Off</button></div>
+            <p class="hint">Turn off if the shaking from explosions makes you feel unwell.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Colour-blind friendly colours</div>
+            <div class="seg" role="group" aria-label="Colour-blind colours"><button data-cb="0">Off</button><button data-cb="1">On</button></div>
+            <p class="hint">On: your side is blue and enemies are orange instead of green and red.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Vibration</div>
+            <div class="seg" role="group" aria-label="Vibration"><button data-vib="1">On</button><button data-vib="0">Off</button></div>
+            <p class="hint">Gamepads rumble and Android phones buzz when you are hit or fire heavy shells.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Gamepad stick dead zone</div>
+            <div class="seg" role="group" aria-label="Stick dead zone"><button data-dz="low">Small</button><button data-dz="normal">Normal</button><button data-dz="high">Large</button></div>
+            <p class="hint">Use Large if your tank creeps by itself with an old controller.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Music</div>
+            <div class="seg" role="group" aria-label="Music"><button id="muOn" data-mu="1">On</button><button id="muOff" data-mu="0">Off</button></div>
+            <p class="hint">Drum and bass music during battles.</p>
+          </div>
+          <div class="field">
+            <div class="lbl">Battery saver</div>
+            <div class="seg" role="group" aria-label="Battery saver"><button id="bsOff" data-bs="0">Off</button><button id="bsOn" data-bs="1">On</button></div>
+            <p class="hint">Runs at 30 frames per second so phones stay cooler and the battery lasts longer.</p>
+          </div>
         </div>
-        <button class="btn" id="btnStart">Deploy</button>
+        <div id="mtGuide" data-mtab="guide" role="tabpanel" aria-labelledby="mtbGuide" hidden class="guide">
+        <div class="seg ctlpick" role="group" aria-label="Show controls for">
+          <button data-ctl="kb">Keyboard</button><button data-ctl="pad">Gamepad</button><button data-ctl="touch">Touch</button><button data-ctl="all">All</button>
+        </div>
         <div class="manual">
-          <div>
+          <div data-dev="kb">
             <div class="lbl">Player 1 · keyboard &amp; mouse</div>
             <dl>
               <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Drive (arrows too in solo)</dd>
-              <dt><kbd>Mouse</kbd></dt><dd>Aim; turret auto-aims without it</dd>
-              <dt><kbd>Click</kbd><kbd>Space</kbd></dt><dd>Fire</dd>
-              <dt><kbd>Q</kbd><kbd>Right-click</kbd></dt><dd>Call air strike</dd>
+              <dt><kbd>Q</kbd><kbd>E</kbd><kbd>Mouse</kbd></dt><dd>Turn turret (Manual aiming)</dd>
+              <dt><kbd>Space</kbd><kbd>F</kbd><kbd>Click</kbd></dt><dd>Fire</dd>
+              <dt><kbd>R</kbd><kbd>Right-click</kbd></dt><dd>Call air strike</dd>
               <dt><kbd>P</kbd><kbd>Esc</kbd></dt><dd>Pause</dd>
             </dl>
           </div>
-          <div>
+          <div data-dev="kb">
             <div class="lbl">Player 2 · same keyboard</div>
             <dl>
-              <dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Drive</dd>
-              <dt><kbd>Enter</kbd><kbd>L</kbd></dt><dd>Fire (turret auto-aims)</dd>
-              <dt><kbd>Right Shift</kbd><kbd>K</kbd></dt><dd>Call air strike</dd>
+              <dt><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></dt><dd>Drive (arrow keys too)</dd>
+              <dt><kbd>U</kbd><kbd>O</kbd></dt><dd>Turn turret (Manual aiming)</dd>
+              <dt><kbd>;</kbd><kbd>Enter</kbd></dt><dd>Fire</dd>
+              <dt><kbd>'</kbd><kbd>Right Shift</kbd></dt><dd>Call air strike</dd>
               <dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Pick an upgrade between waves</dd>
             </dl>
           </div>
-          <div>
+          <div data-dev="pad">
             <div class="lbl">Gamepad</div>
             <dl>
               <dt><kbd>Left stick</kbd></dt><dd>Drive</dd>
@@ -393,7 +544,7 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
               <dt><kbd>LB</kbd><kbd>Y</kbd></dt><dd>Air strike · one pad in 2P = Player 2</dd>
             </dl>
           </div>
-          <div>
+          <div data-dev="touch">
             <div class="lbl">Touch screen</div>
             <dl>
               <dt><kbd>Solo</kbd></dt><dd>Left thumb drives, right thumb aims and fires</dd>
@@ -412,6 +563,13 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
               <div class="unit"><i class="sw" style="background:#4b5154;outline:2px solid #e2553b;outline-offset:-5px"></i><b>Heavy</b><span>Slow, 190 hp, big shells</span></div>
               <div class="unit"><i class="sw" style="background:#6b5470"></i><b>Mortar</b><span>Lobs shells over walls, wave 4+</span></div>
               <div class="unit"><i class="sw" style="background:#a8862f"></i><b>Rocket</b><span>Homing rockets, wave 6+</span></div>
+              <div class="unit"><i class="sw" style="background:#9a4a1e"></i><b>Pyro</b><span>Flamethrower, sets you on fire, wave 3+</span></div>
+              <div class="unit"><i class="sw" style="background:#6aa0b8"></i><b>Cryo</b><span>Freezing shells slow you down, wave 4+</span></div>
+              <div class="unit"><i class="sw" style="background:#9c8a2a"></i><b>Hunter</b><span>Shells curve toward you, wave 5+</span></div>
+              <div class="unit"><i class="sw" style="background:#5b6b4a"></i><b>Sniper</b><span>Very long range, hides behind cover, wave 5+</span></div>
+              <div class="unit"><i class="sw" style="background:#d9d4c4;outline:2px solid #d23a2f;outline-offset:-5px"></i><b>Medic</b><span>Repairs nearby enemies. Destroy it first, wave 6+</span></div>
+              <div class="unit"><i class="sw" style="background:#3d4a7a;outline:2px solid #bfe0ff;outline-offset:-5px"></i><b>Tesla</b><span>Lightning jumps between tanks, wave 7+</span></div>
+              <div class="unit"><i class="sw" style="background:#5a2422;outline:3px solid #f2b134;outline-offset:-6px"></i><b>Juggernaut</b><span>Mini-boss, twin cannons, wave 8+</span></div>
               <div class="unit"><i class="sw" style="background:#3a3f42;outline:3px solid #e2553b;outline-offset:-6px"></i><b>Behemoth</b><span>Boss every 5th wave, twin cannons</span></div>
               <div class="unit"><i class="sw" style="background:#7a2e28;border-radius:50%"></i><b>Bomber</b><span>Raids from wave 2, shoot it down</span></div>
             </div>
@@ -429,7 +587,19 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
             </div>
           </div>
         </div>
-        <div class="foot"><span>Best campaign score <b id="bestTxt">0</b></span><span>Made by Anay Tripathi</span></div>
+          <div class="credits">
+            <div class="lbl">Credits</div>
+            <p class="hint">Game design, code, graphics, sound and music: <b>Anay Tripathi</b>, built with help from Claude (an AI by Anthropic). Every tank, map, sound effect and music track is drawn or generated by the game's own code, so no outside models, textures or sound files are used. Lettering uses free Google Fonts.</p>
+            <div class="btns"><button class="btn ghost small" id="btnBug" type="button">Report a problem</button></div>
+            <p class="hint">Opens WhatsApp with your game version and device already filled in. Say what happened and on which wave.</p>
+          </div>
+        </div>
+        <div class="deploy">
+          <button class="btn ghost" id="btnCont" type="button" hidden>Continue</button>
+          <button class="btn" id="btnStart">Deploy</button>
+        </div>
+        <div class="install" id="installBox" hidden><button class="btn ghost small" id="btnInstall" type="button">Install Steel Fang app</button><span class="hint" id="installTip">Works offline after the first visit.</span></div>
+        <div class="foot"><span>Best campaign score <b id="bestTxt">0</b></span><span>Version 16 · Made by Anay Tripathi<span id="legal" hidden> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></span></div>
       </div>
     </div>
   </section>
@@ -469,6 +639,7 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
           <div><span class="lbl" id="oL4">Best score</span><span class="num" id="oV4">0</span></div>
         </div>
         <div id="newBest" hidden><span class="newbest">New best score</span></div>
+        <div class="stats more" id="oMore"></div>
         <p class="earned" id="oEarned"></p>
         <div class="btns">
           <button class="btn" id="btnRetry">Deploy again</button>
@@ -485,27 +656,57 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
       <div class="panel-in">
         <div class="shophead">
           <div><div class="tag">Armoury</div><h2>Shop</h2></div>
-          <div class="wallet"><span class="wl"><i class="coin"></i><b id="sCoins">0</b>coins</span><span class="wl"><i class="gem"></i><b id="sGems">0</b>gems</span><button class="btn ghost small" id="btnShopClose">Back</button></div>
+          <div class="wallet"><span class="wl"><i class="coin" aria-hidden="true"></i><b id="sCoins">0</b> <span>coins</span></span><span class="wl"><i class="gem" aria-hidden="true"></i><b id="sGems">0</b> <span>gems</span></span><button class="btn ghost small" id="btnShopClose">Back</button></div>
         </div>
-        <p class="hint">Win a round to earn 10 coins and 1 gem. Boss waves pay 30 coins and 3 gems.</p>
+        <p class="hint">Every wave you clear pays 15 coins and 2 gems. Boss waves pay 45 coins and 6 gems, Base Defense and Capture Zone add 1 more gem, and every 10th wave gives a big gem bonus. Daily login and challenges pay extra.</p>
         <div class="seg" role="group" aria-label="Shop sections">
-          <button data-tab="cannons">Cannons</button>
-          <button data-tab="supplies">Supplies</button>
-          <button data-tab="packs">Buy gems</button>
-          <button data-tab="redeem">Redeem code</button>
+          <button data-tab="garage">Garage</button>
+          <button data-tab="armory">Armory</button>
+          <button data-tab="packs" id="tabBtnPacks">Buy gems</button>
+          <button data-tab="redeem">Codes &amp; backup</button>
         </div>
+        <h3 class="tsec" id="hTanks" hidden>Buy tanks with gems</h3>
+        <div id="tabTanks" class="cgrid" hidden></div>
+        <h3 class="tsec" id="hWorkshop" hidden>Workshop: upgrade your tanks with coins</h3>
+        <div id="tabWorkshop" class="wkshop" hidden></div>
+        <h3 class="tsec" id="hCannons">Cannons</h3>
         <div id="tabCannons" class="cgrid"></div>
+        <h3 class="tsec" id="hSupplies" hidden>Supplies for your next battle (coins)</h3>
         <div id="tabSupplies" class="cards" hidden></div>
         <div id="tabPacks" hidden>
           <p class="hint" style="margin-bottom:12px">Pay with any UPI app. After paying, you receive a gift code that adds the gems and coins to this device.</p>
           <div class="pgrid" id="packGrid"></div>
         </div>
         <div id="tabRedeem" class="redeem" hidden>
+          <div class="cloudbox" id="cloudBox" hidden>
+            <h3>Cloud save</h3>
+            <p class="hint" id="cloudStatus">Sign in with your Google account to keep your coins, gems, tanks and upgrades safe. Sign in on any phone or computer to get them back.</p>
+            <div class="btns">
+              <button class="btn small" id="btnSignIn" type="button">Sign in with Google</button>
+              <button class="btn ghost small" id="btnSyncNow" type="button" hidden>Save now</button>
+              <button class="btn ghost small" id="btnSignOut" type="button" hidden>Sign out</button>
+              <button class="btn ghost small" id="btnCloudDel" type="button" hidden>Delete cloud save</button>
+            </div>
+            <p class="hint" id="cloudMsg" role="status"></p>
+          </div>
           <p class="pidline">Your player ID: <b id="pidTxt"></b></p>
           <label class="lbl" for="giftIn">Gift code</label>
           <textarea id="giftIn" rows="3" placeholder="Paste the full code that starts with GIFT-"></textarea>
           <div class="btns"><button class="btn" id="btnRedeem">Redeem</button></div>
           <p id="redeemMsg" role="status"></p>
+          <div class="backup">
+            <h3>Back up or move to another device</h3>
+            <p class="hint">Your coins, gems, tanks, upgrades and cannons are saved in this browser. Copy a backup code and keep it safe (for example, send it to yourself on WhatsApp or email). On a new phone, a computer or another browser, paste it here: everything comes back, including your player ID, so your gift codes keep working there.</p>
+            <div class="btns"><button class="btn small" id="btnBackup" type="button">Copy backup code</button><button class="btn ghost small" id="btnBackupFile" type="button">Save backup file</button></div>
+            <label class="lbl" for="restoreIn">Restore from a backup code</label>
+            <textarea id="restoreIn" rows="3" placeholder="Paste the code that starts with SFSAVE-"></textarea>
+            <div class="btns"><button class="btn small" id="btnRestore" type="button">Restore</button></div>
+            <p id="backupMsg" role="status"></p>
+          </div>
+          <div class="backup">
+            <h3>Purchase and gift history</h3>
+            <div id="histList" class="hint">No codes redeemed yet.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -520,13 +721,12 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
           <div class="qrwrap">
             <span class="qrhead">Steel Fang · UPI</span>
             <canvas id="qrCv" width="290" height="290" aria-label="UPI payment QR code"></canvas>
-            <p class="qroff" id="qrOff">The QR code switches on once the seller adds their UPI ID. You can still pay to the phone number.</p>
             <p class="qrnote">Scan and pay with Paytm, PhonePe, Google Pay, BHIM or any UPI app</p>
           </div>
           <div class="payinfo">
             <div class="amt" id="payAmt">₹99</div>
-            <p class="payto">Please pay to the phone no. <b id="payPhone">9972822355</b></p>
-            <p class="hint" id="payUpi"></p>
+            <p class="payto">Scan the QR code, or on this phone tap <b>Open UPI app</b>.</p>
+            <p class="hint"><button class="linkbtn" id="btnShowUpi" type="button">Show UPI ID to type it in</button><span id="payUpi" hidden></span></p>
             <div class="lbl">Your order code</div>
             <div class="ocode"><code id="payOrder">SF-</code><button class="btn ghost small" id="btnCopyOrder">Copy</button></div>
             <div><a class="btn small" id="payLink" href="#">Open UPI app</a></div>
@@ -534,10 +734,17 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
         </div>
         <ol class="steps">
           <li>Pay exactly <b id="payAmt2">₹99</b>. The QR code fills in the amount and your order code for you.</li>
-          <li>Send your order code and a screenshot of the payment to <b>9972822355</b> on WhatsApp.</li>
-          <li>You get a gift code back. Open Shop, then Redeem code, and paste it. Your gems and coins arrive straight away.</li>
+          <li>Type the <b>12-digit UPI transaction ID</b> from your payment app below (it may be called UTR or UPI Ref No.), then tap <b>Send to Steel Fang</b>. WhatsApp opens with everything filled in, so just press send.</li>
+          <li>You get a gift code back, usually within a few hours. Tap <b>I have a gift code</b> and paste it. Your gems and coins arrive straight away.</li>
         </ol>
-        <p class="hint">Gift codes work only for player ID <b id="payPid"></b> on this device. Coins and gems are saved on this device.</p>
+        <div class="paydone">
+          <label class="lbl" for="utrIn">UPI transaction ID (12 digits)</label>
+          <div class="row"><input id="utrIn" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 412345678901"><button class="btn" id="btnSendPay" type="button" disabled>Send to Steel Fang</button></div>
+          <p class="hint" id="utrMsg" role="status">Enter the ID after you pay.</p>
+        </div>
+        <p class="hint">Gift codes work only for player ID <b id="payPid"></b>. Keep your progress safe with a backup code (Shop, then Codes &amp; backup).</p>
+        <p class="hint"><b>Purchase promise:</b> your gift code usually arrives within a few hours. No code within 24 hours? Message again with your order code and you get your code or a full refund. <a href="terms.html" target="_blank" rel="noopener">Terms of sale</a></p>
+        <p class="hint safe"><b>Stay safe:</b> pay only from this screen. Steel Fang will never ask for your UPI PIN, an OTP, or your bank or card details, and never sends you a payment request to approve.</p>
         <div class="btns"><button class="btn" id="btnHaveCode">I have a gift code</button><button class="btn ghost" id="btnPayBack">Back to shop</button></div>
       </div>
     </div>
@@ -649,20 +856,69 @@ function los(ax,ay,bx,by){
 }
 
 /* ---------- Units ---------- */
+/* =====================================================================
+   EASY SETTINGS: change these numbers to change prices and rewards.
+   After changing, upload index.html and change line 2 of sw.js (version number).
+   ===================================================================== */
+const SETTINGS={
+  welcomeGems:20,                 // free gems for a brand-new player
+  tankStep:20,                    // tank prices: 20, 40, 60 ... gems
+  cannonFirst:25, cannonStep:15,  // cannon prices: 25, 40, 55 ... gems
+  workshopCosts:[60,120,200,320,480], // coins for workshop levels 1 to 5
+  reward:{waveCoins:15,waveGems:2,bossCoins:45,bossGems:6,missionGems:1,milestonePerWave:1}, // per wave cleared; every 10th wave gives (wave x milestonePerWave) gems
+  fairTank:'striker'              // tank both players use in Versus when Fair fight is on
+};
 const TYPES={
+  rookie:{r:17,hp:80,speed:130,turn:3.8,trate:7,reload:.6,dmg:18,bs:560,br:3.5,range:600,pref:260,acc:0,score:400,drop:.3,barrel:1.4},
   striker:{r:18,hp:100,speed:155,turn:4.2,trate:8,reload:.42,dmg:25,bs:600,br:4,range:650,pref:260,acc:0,score:400,drop:.3,barrel:1.6},
-  raptor:{r:16,hp:75,speed:195,turn:5,trate:9,reload:.27,dmg:15,bs:690,br:3.5,range:620,pref:260,acc:0,score:400,drop:.3,barrel:1.45},
-  mammoth:{r:22,hp:170,speed:112,turn:3,trate:5,reload:.85,dmg:40,bs:520,br:6,splash:55,range:620,pref:260,acc:0,score:400,drop:.3,barrel:1.5,box:true,thick:.34},
-  lancer:{r:18,hp:95,speed:140,turn:3.8,trate:7,reload:1.05,dmg:72,bs:980,br:3.5,range:800,pref:300,acc:0,score:400,drop:.3,barrel:2.15,thick:.2},
+  raptor:{r:16,hp:75,speed:195,turn:5,trate:9,reload:.27,dmg:18,bs:690,br:3.5,range:620,pref:260,acc:0,score:400,drop:.3,barrel:1.45},
+  mammoth:{r:22,hp:185,speed:112,turn:3,trate:5,reload:.85,dmg:40,bs:520,br:6,splash:55,range:620,pref:260,acc:0,score:400,drop:.3,barrel:1.5,box:true,thick:.34},
+  lancer:{r:18,hp:105,speed:140,turn:3.8,trate:7,reload:1,dmg:80,bs:980,br:3.5,range:800,pref:300,acc:0,score:400,drop:.3,barrel:2.15,thick:.2},
   ally:{r:18,hp:90,speed:132,turn:3.2,trate:3,reload:1.05,dmg:16,bs:520,br:4,range:470,pref:230,acc:.07,score:150,drop:.2,barrel:1.6},
   scout:{r:16,hp:40,speed:165,turn:4,trate:3.4,reload:.95,dmg:9,bs:520,br:3.5,range:430,pref:240,acc:.11,score:100,drop:.18,barrel:1.5},
   brawler:{r:19,hp:85,speed:112,turn:2.8,trate:2.5,reload:1.35,dmg:15,bs:480,br:4.5,range:450,pref:200,acc:.08,score:150,drop:.25,barrel:1.6},
   heavy:{r:23,hp:190,speed:72,turn:1.7,trate:1.6,reload:2.3,dmg:30,bs:430,br:6,range:540,pref:300,acc:.05,score:300,drop:.6,barrel:1.6,box:true,thick:.34,noDodge:true},
   mortar:{r:18,hp:70,speed:82,turn:2.4,trate:2,reload:3.3,dmg:34,bs:0,br:6,range:720,pref:520,acc:.09,score:200,drop:.3,lob:true,barrel:.95,thick:.44,noDodge:true},
   rocket:{r:19,hp:75,speed:100,turn:2.6,trate:2.4,reload:2.7,dmg:13,bs:330,br:4,range:520,pref:300,acc:.06,score:220,drop:.3,rocket:true,barrel:1,box:true},
+  pyro:{r:19,hp:95,speed:125,turn:3,trate:3,reload:.55,dmg:6,bs:400,br:4,blife:.7,range:280,pref:110,acc:.1,score:180,drop:.25,barrel:1,thick:.42,deco:'tanks',gun:{pellets:3,spread:.13,burn:.45,col:'255,120,40',bar:'#5a2a14'}},
+  cryo:{r:18,hp:85,speed:120,turn:3,trate:2.6,reload:1.4,dmg:13,bs:520,br:4,range:480,pref:260,acc:.08,score:180,drop:.25,barrel:1.5,deco:'dish',gun:{slow:2,col:'150,220,255',bar:'#4f7a92'}},
+  hunter:{r:17,hp:70,speed:150,turn:3.6,trate:3,reload:1.3,dmg:12,bs:480,br:4,range:520,pref:280,acc:.08,score:200,drop:.25,barrel:1.4,deco:'fins',gun:{seek:2.4,col:'255,220,80',bar:'#6b5c1e'}},
+  sniper:{r:17,hp:60,speed:110,turn:3,trate:2.2,reload:3,dmg:38,bs:950,br:3.5,range:900,pref:560,acc:.03,score:250,drop:.3,barrel:2.3,thick:.17,deco:'scope',gun:{pierce:1,col:'200,230,255',bar:'#3a4652'}},
+  medic:{r:18,hp:110,speed:115,turn:3,trate:2.4,reload:1.6,dmg:8,bs:500,br:3.5,range:450,pref:380,acc:.1,score:260,drop:.4,barrel:1.2,heal:8,deco:'cross'},
+  tesla:{r:19,hp:95,speed:105,turn:2.6,trate:2.4,reload:1.8,dmg:16,bs:560,br:4.5,range:500,pref:300,acc:.07,score:260,drop:.3,barrel:1.3,deco:'coil',gun:{chain:2,col:'170,190,255',bar:'#2c3e8a'}},
+  juggernaut:{r:27,hp:420,speed:62,turn:1.4,trate:1.5,reload:1.2,dmg:24,bs:470,br:5.5,splash:30,range:560,pref:240,acc:.05,score:900,drop:.9,twin:true,box:true,barrel:1.5,thick:.28,noDodge:true,crush:true},
+  bunker:{r:26,hp:1400,speed:0,turn:0,trate:2.4,reload:1.1,dmg:16,bs:560,br:4.5,range:520,pref:0,acc:.06,score:0,drop:0,barrel:1.5,thick:.3,box:true,noDodge:true,bunker:true},
   boss:{r:34,hp:900,speed:52,turn:1.1,trate:1.3,reload:1.5,dmg:30,bs:470,br:7,splash:45,range:620,pref:280,acc:.05,score:2500,drop:1,twin:true,box:true,barrel:1.5,thick:.24,noDodge:true,crush:true},
 };
+/* Garage: extra player tanks bought with gems (50, 70, 90 ... gems) */
+const PT={r:18,acc:0,score:400,drop:.3,range:650,pref:260,br:4,bs:600,barrel:1.6,turn:4,trate:8};
+/* Tank ladder: the Rookie is free and the weakest. Every tank after it costs 20 gems more and is stronger. */
+const GARAGE=[
+  {id:'striker',n:'Striker',d:'Balanced classic tank. Good speed, armor and fire rate.'},
+  {id:'raptor',n:'Raptor',d:'Light and very fast with a quick-firing gun, but thin armor.'},
+  {id:'hornet',n:'Hornet',d:'Very fast. Its light shells curve toward enemies.',pal:{color:'#b8962c',dark:'#6e5a1a',light:'#d4b04a',mark:'#1d1d1a'},T:{r:16,hp:85,speed:190,turn:5,trate:9,reload:.34,dmg:17,bs:640,br:3.5,barrel:1.4,gun:{seek:2.2,col:'255,220,80',bar:'#6b5c1e'}}},
+  {id:'frostline',n:'Frostline',d:'Freezing shells slow every tank they hit.',pal:{color:'#5d8ea8',dark:'#365a6c',light:'#86b3cb',mark:'#f4efe1'},T:{hp:110,speed:150,reload:.45,dmg:24,deco:'dish',gun:{slow:2,col:'150,220,255',bar:'#4f7a92'}}},
+  {id:'salvo',n:'Salvo',d:'Fires pairs of homing rockets that find their own target.',pal:{color:'#a8862f',dark:'#6b551c',light:'#c4a045',mark:'#2a1d14'},T:{r:19,hp:110,speed:145,reload:.65,dmg:23,bs:380,rocket:true,box:true,barrel:1}},
+  {id:'lancer',n:'Lancer',d:'Long-range rail gun. Huge damage per shot, slow reload.'},
+  {id:'stormrider',n:'Stormrider',d:'Lightning shells jump to a second enemy.',pal:{color:'#3d4a7a',dark:'#252d4a',light:'#5a68a0',mark:'#bfe0ff'},T:{hp:110,speed:165,reload:.5,dmg:28,deco:'coil',gun:{chain:1,col:'170,190,255',bar:'#2c3e8a'}}},
+  {id:'badger',n:'Badger',d:'Tough all-rounder: thick armor and heavy shells.',pal:{color:'#6d6a3c',dark:'#45432a',light:'#8c8850',mark:'#f2b134'},T:{hp:140,speed:150,reload:.5,dmg:32,box:true}},
+  {id:'cinder',n:'Cinder',d:'Short-range flamethrower that sets tanks on fire.',pal:{color:'#8a3a1a',dark:'#55220e',light:'#ad5530',mark:'#ffd27a'},T:{r:19,hp:130,speed:150,reload:.18,dmg:10,bs:430,blife:.75,range:320,barrel:1,thick:.42,deco:'tanks',gun:{pellets:3,spread:.12,burn:.4,col:'255,120,40',bar:'#5a2a14'}}},
+  {id:'twinblade',n:'Twinblade',d:'Two cannons that fire one after the other.',pal:{color:'#4e5d6b',dark:'#2f3a44',light:'#6c7d8d',mark:'#f2b134'},T:{hp:120,speed:155,reload:.24,dmg:19,twin:true,box:true}},
+  {id:'mammoth',n:'Mammoth',d:'Heavy armor and explosive shells, but slow to drive.'},
+  {id:'phantom',n:'Phantom',d:'Fastest tank. Long-range shells punch through two tanks.',pal:{color:'#3a3442',dark:'#221e28',light:'#5a5066',mark:'#d9b8ff'},T:{r:16,hp:95,speed:210,turn:5.2,trate:9,reload:.6,dmg:40,bs:900,br:3.5,range:780,barrel:2,thick:.2,gun:{pierce:2,col:'220,190,255',bar:'#4a3a5a'}}},
+  {id:'rhino',n:'Rhino',d:'Smashes straight through crates and walls. Explosive shells.',pal:{color:'#6b6157',dark:'#433c35',light:'#8a7f73',mark:'#f2b134'},T:{r:22,hp:200,speed:130,turn:3.2,trate:6,reload:.7,dmg:34,splash:30,box:true,thick:.32,crush:true}},
+  {id:'bastion',n:'Bastion',d:'Fortress tank. 240 hull, repairs itself, explosive shells.',pal:{color:'#4b5240',dark:'#2c3126',light:'#666f58',mark:'#e2553b'},T:{r:23,hp:240,speed:100,turn:2.8,trate:5,reload:.9,dmg:42,splash:40,bs:520,br:6,box:true,thick:.34,regen:2.5}},
+  {id:'warlord',n:'Warlord',d:'Heavy twin cannons with explosive shells.',pal:{color:'#5a1f1a',dark:'#38120f',light:'#7c2f28',mark:'#f2b134'},T:{r:23,hp:220,speed:120,turn:3,trate:6,reload:.42,dmg:30,splash:35,bs:560,br:5.5,twin:true,box:true,thick:.3}},
+  {id:'fangx',n:'Fang X',d:'The ultimate tank: fast, twin homing cannons and lightning.',pal:{color:'#2b2b26',dark:'#151512',light:'#4a4a40',mark:'#f2b134'},T:{r:19,hp:170,speed:180,turn:4.6,trate:9,reload:.3,dmg:26,twin:true,box:true,regen:1.5,gun:{seek:2,chain:1,col:'242,177,52',bar:'#b8860b'}}},
+];
+GARAGE.forEach((g,i)=>{g.cost=SETTINGS.tankStep*(i+1);if(g.T)TYPES[g.id]=Object.assign({},PT,g.T);});
+/* Balance tuned with hundreds of simulated battles: each price step destroys about the same amount more than the tank before it. Multiplies armor and damage. */
+const BALANCE={striker:0.933,raptor:1.022,hornet:1.251,frostline:1.096,salvo:0.972,lancer:1.031,stormrider:1.089,badger:1.058,cinder:1.093,twinblade:1.214,mammoth:1.437,phantom:1.151,rhino:1.326,bastion:1.31,warlord:1.146,fangx:0.832};
+for(const k in BALANCE){const T=TYPES[k];T.hp=Math.round(T.hp*BALANCE[k]);T.dmg=+(T.dmg*BALANCE[k]).toFixed(1);}
+const FREE=['rookie'],CLASSIC=['striker','raptor','mammoth','lancer'];
+const TNAME={rookie:'Rookie'};GARAGE.forEach(g=>TNAME[g.id]=g.n);
 const CLASSES={striker:'Balanced medium tank. Good speed, armor and firepower.',raptor:'Fastest tank with rapid light shells. Thin armor, so keep moving.',mammoth:'170 hull and explosive shells that hit groups. Slow to turn.',lancer:'Long-range rail gun. Huge damage per shot, slow reload.'};
+GARAGE.forEach(g=>CLASSES[g.id]=g.d);CLASSES.rookie='Free starter tank. The weakest tank, so buy a better one with gems.';
 const PAL={
   p1:{color:'#5e7537',dark:'#3a4a20',light:'#7f9a4f',mark:'#f2b134'},
   p2c:{color:'#8f8450',dark:'#5c5532',light:'#ada06a',mark:'#f4efe1'},
@@ -674,8 +930,16 @@ const PAL={
   heavy:{color:'#4b5154',dark:'#2a2e30',light:'#666d72',mark:'#e2553b'},
   mortar:{color:'#6b5470',dark:'#43344a',light:'#876d8f',mark:'#f0e6cf'},
   rocket:{color:'#a8862f',dark:'#6b551c',light:'#c4a045',mark:'#2a1d14'},
+  pyro:{color:'#9a4a1e',dark:'#5e2a10',light:'#bd6634',mark:'#ffd27a'},
+  cryo:{color:'#6aa0b8',dark:'#3e6578',light:'#92c2d6',mark:'#1d2a33'},
+  hunter:{color:'#9c8a2a',dark:'#5e5318',light:'#bba744',mark:'#1d1d1a'},
+  sniper:{color:'#5b6b4a',dark:'#38432c',light:'#7a8c66',mark:'#e2553b'},
+  medic:{color:'#d9d4c4',dark:'#9a9584',light:'#f0ece0',mark:'#d23a2f'},
+  tesla:{color:'#3d4a7a',dark:'#252d4a',light:'#5a68a0',mark:'#bfe0ff'},
+  juggernaut:{color:'#5a2422',dark:'#331412',light:'#7a3633',mark:'#f2b134'},
   boss:{color:'#3a3f42',dark:'#1d2123',light:'#575e63',mark:'#e2553b'},
 };
+GARAGE.forEach(g=>{if(g.pal)PAL[g.id]=g.pal;});PAL.bunker={color:'#7d7b6e',dark:'#4c4b42',light:'#a3a092',mark:'#f2b134'};PAL.rookie={color:'#6b6f5e',dark:'#44473b',light:'#878b78',mark:'#c9c4b0'};
 const DIFF={recruit:{dmg:.6,acc:1.7,lead:.25,react:.5},veteran:{dmg:1,acc:1,lead:.7,react:1},ace:{dmg:1.35,acc:.55,lead:1,react:1.5}};
 const PICK={coin:{g:'¢',c:'#f2b134',name:'Coins'},repair:{g:'+',c:'#8fc25a',name:'Repair'},rapid:{g:'R',c:'#f2b134',name:'Rapid fire'},shield:{g:'S',c:'#7fd3ff',name:'Shield'},spread:{g:'3',c:'#ff8a4c',name:'Triple shot'}};
 const UPG=[
@@ -690,10 +954,18 @@ const UPG=[
   {id:'splash',name:'Explosive shells',desc:'Player shells burst and hurt nearby enemies.',max:2},
 ];
 
+/* App-store mode: when the game runs as a Google Play or App Store app (start address ends in ?app=play),
+   the UPI shop is hidden, because those stores only allow their own payment systems for in-game items. */
+const APP_STORE=(()=>{let v=/[?&]app=(play|ios)\b/.test(location.search)||document.referrer.indexOf('android-app://')===0;try{if(v)localStorage.setItem('sf_store','1');else v=localStorage.getItem('sf_store')==='1';}catch(e){}return v;})();
+let fairVs=store.get('sf_fair',true)!==false;
 let mode=store.get('sf_mode','solo');if(!['solo','coop','versus'].includes(mode))mode='solo';
 let squad=clamp(+store.get('sf_squad',2)||0,0,3);
 let diffKey=store.get('sf_diff','veteran');if(!DIFF[diffKey])diffKey='veteran';
-const cls=[store.get('sf_cls0','striker'),store.get('sf_cls1','striker')].map(c=>CLASSES[c]?c:'striker');
+const cls=[store.get('sf_cls0','rookie'),store.get('sf_cls1','rookie')].map(c=>CLASSES[c]?c:'rookie');
+let vol=clamp(+store.get('sf_vol',80)||0,0,100),cbMode=store.get('sf_cb',false)===true,shakeOn=store.get('sf_shake',true)!==false,vibeOn=store.get('sf_vibe',true)!==false,deadZ=store.get('sf_dead','normal'),autoFireM=store.get('sf_af',false)===true;
+if(!['low','normal','high'].includes(deadZ))deadZ='normal';
+const DEADZ={low:.12,normal:.2,high:.32};
+let autoQ=store.get('sf_autoq',true)!==false,batt=store.get('sf_batt',false)===true,slowT=0;
 let gfx=store.get('sf_gfx','high');if(!['perf','high','ultra'].includes(gfx))gfx='high';
 const view='close';
 let camMode=store.get('sf_cam','3d');if(!['3d','2d'].includes(camMode))camMode='3d';
@@ -727,11 +999,14 @@ function enableTilt(){
 }
 const VIEWK={close:1.22,normal:1,far:.8},PCAP={perf:320,high:850,ultra:1500};
 const campaign=()=>mode!=='versus';
-const teamColor=t=>t===0?'#8fc25a':(mode==='versus'&&state!=='menu'?'#5fa8e0':'#e2553b');
+const teamColor=t=>cbMode?(t===0?'#4aa3ff':'#ff9f1c'):(t===0?'#8fc25a':(mode==='versus'&&state!=='menu'?'#5fa8e0':'#e2553b'));
 const teamName=t=>t===0?'Green':'Blue';
 
 let state='menu',wave=1,round=1,score=0,best=store.get('sf_best',0);
 let tanks=[],bullets=[],parts=[],pickups=[],pending=[],planes=[],bombs=[],shells=[],chain=[];
+let objective=store.get('sf_obj','survival');if(!['survival','defend','capture'].includes(objective))objective='survival';
+let bunker=null,bunkerHp=null,zone=null,baseT=0,zoneHintT=0;
+const OBJ_HINT={survival:'Classic mode: destroy every enemy tank to clear each wave.',defend:'Protect your command bunker. Enemies go for it, and the game ends if it falls. It repairs a little after every wave. +1 extra gem per wave.',capture:'Drive into the marked zone and hold it with no enemies inside to win the wave. +1 extra gem per wave.'};
 let toSpawn=0,maxAlive=3,spawnT=0,phase='fight',phaseT=0,deathT=0,fieldT=0,airT=0,menuT=0,healNext=0;
 let upg={},upgChoices=[],upgSel=0,showMM=true,mmDirty=true,lvlDirty=true,groundDirty=true,decalDirty=true,decalT=0;
 const vsScore=[0,0];
@@ -739,20 +1014,23 @@ const prof=[{kills:0,air:50,respawn:0},{kills:0,air:50,respawn:0}];
 const airQueue=[];
 const cam={x:W/2,y:H/2};let shake=0;
 
+function palFor(pid){if(pid===1&&mode==='versus')return 'p2v';return PAL[cls[pid]]?cls[pid]:(pid===0?'p1':'p2c');}
 function humanPids(){return mode==='solo'?[0]:[0,1];}
 function humanTank(pid){for(const t of tanks)if(t.pid===pid&&t.alive)return t;return null;}
-function makeTank(kind,pal,team,x,y,pid=-1){const t=makeTankBase(kind,pal,team,x,y,pid);if(pid>=0)applyLoadout(t);applyEvent(t);return t;}
+function makeTank(kind,pal,team,x,y,pid=-1){const fair=pid>=0&&mode==='versus'&&fairVs;if(fair)kind=SETTINGS.fairTank;const t=makeTankBase(kind,pal,team,x,y,pid);if(pid>=0&&!fair)applyLoadout(t);applyEvent(t);return t;}
 function makeTankBase(kind,pal,team,x,y,pid=-1){
   const T=TYPES[kind],P=PAL[pal];
   let hpS=(state==='play'&&campaign()&&team===1)?(1+(wave-1)*.07):1,dmgS=1,spS=1,relS=1;
   if(pid>=0&&campaign()){hpS=1;dmgS=Math.pow(1.15,upg.damage||0);spS=Math.pow(1.1,upg.speed||0);relS=Math.pow(.85,upg.reload||0);}
   if(kind==='ally'&&team===0&&campaign()){hpS*=Math.pow(1.3,upg.drill||0);dmgS*=Math.pow(1.3,upg.drill||0);}
   const maxHp=T.hp*hpS+(pid>=0&&campaign()?25*(upg.armor||0):0);
-  return {kind,T,team,pid,x,y,r:T.r,angle:team===0?-Math.PI/2:Math.PI/2,turret:team===0?-Math.PI/2:Math.PI/2,v:0,vx:0,vy:0,wantV:0,
+  const t={kind,T,team,pid,x,y,r:T.r,angle:team===0?-Math.PI/2:Math.PI/2,turret:team===0?-Math.PI/2:Math.PI/2,v:0,vx:0,vy:0,wantV:0,
     hp:maxHp,maxHp,speed:T.speed*spS,turnRate:T.turn,trate:T.trate,reload:pid>=0?0:rand(.8,1.6),reloadTime:T.reload*relS,dmg:T.dmg*dmgS,bs:T.bs,br:T.br,
     range:T.range,pref:T.pref,acc:T.acc,color:P.color,dark:P.dark,light:P.light,mark:P.mark,tread:0,trackAcc:0,recoil:0,hitFlash:0,alive:true,twinSide:1,
     buffs:{rapid:0,shield:0,spread:0},
     ai:{err:0,wob:0,strafe:1,strafeT:0,retreat:0,retreated:false,dodge:0,dx:0,dy:0,stuck:0,unstick:0,ux:0,uy:0,lastSeen:9,scan:0,tgt:null,near:null,lx:0,ly:0,seen:new WeakSet()}};
+  if(T.gun)t.cannon=Object.assign({},CDEF,{n:'Built-in',col:'255,214,120',bar:P.dark},T.gun);
+  return t;
 }
 function aiParams(e){
   const D=DIFF[diffKey];
@@ -837,7 +1115,8 @@ const QR=(()=>{
 
 /* ---------- Economy: coins, gems, cannons, supplies, real-money packs ---------- */
 /* Payment settings. Set UPI_ID to the UPI ID linked to the phone number, exactly as your UPI app shows it. */
-const PAY={phone:'9972822355',upiId:'9972822355@pthdfc',payee:'Steel Fang'};
+/* Contact details are put together only when needed, so bots that scan the page for phone numbers do not find them */
+const PAY={get upiId(){return [53,53,51,50,50,56,50,55,57,57].reverse().map(c=>String.fromCharCode(c)).join('')+'@'+'pt'+'hdfc';},get wa(){return '91'+[53,53,51,50,50,56,50,55,57,57].reverse().map(c=>String.fromCharCode(c)).join('');},payee:'Steel Fang'};
 /* Public half of the gift-code key. The private half lives only in the Seller Desk. */
 const GIFT_KEY={"kty":"EC","crv":"P-256","x":"7hV5j5IvePvQN4_ZChcxkkxMfYEekKsnHouiEqvfUCU","y":"FncJbCyPDC8O7W7yx69p_xCUFPfsn4R_Q0Ke2Zf76ys"};
 const PACKS=[
@@ -890,7 +1169,7 @@ const CANNONS=[
   {n:'Steel Fang Prime',d:'The ultimate cannon: homing, chaining and piercing.',seek:3.4,chain:2,pierce:2,dmg:1.8,rel:.85,col:'242,177,52',bar:'#b8860b',len:1.3,thick:1.3},
 ];
 const CDEF={dmg:1,rel:1,spd:1,pellets:1,spread:0,splash:0,pierce:0,bounce:0,seek:0,slow:0,burn:0,chain:0,len:1,thick:1};
-CANNONS.forEach((c,i)=>{for(const k in CDEF)if(c[k]==null)c[k]=CDEF[k];c.i=i;c.cost=(i+1)*100;
+CANNONS.forEach((c,i)=>{for(const k in CDEF)if(c[k]==null)c[k]=CDEF[k];c.i=i;c.cost=SETTINGS.cannonFirst+i*SETTINGS.cannonStep;
   c.power=c.dmg*c.pellets*(1+c.splash/90)*(1+c.chain*.4)*(1+c.pierce*.15)*(1+c.burn)*(1+(c.seek?.2:0))*(1+c.bounce*.08)/c.rel;});
 const MAXPOW=Math.max(...CANNONS.map(c=>c.power));
 function traits(c){const t=[];
@@ -900,21 +1179,56 @@ function traits(c){const t=[];
 
 const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 function randCode(n){const a=new Uint8Array(n);try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<n;i++)a[i]=Math.random()*256|0;}return Array.from(a,v=>B32[v&31]).join('');}
-const wallet=Object.assign({coins:0,gems:0,owned:[],equip:[-1,-1],supplies:{},used:[],pid:''},store.get('sf_wallet',{}));
+/* Save seal: the wallet is saved with a checksum, so coins and gems edited outside the game are noticed and reset */
+const SEAL_SALT='sf~7Kq2#tank|'+'fang';
+function sealOf(o){
+  const s=JSON.stringify(o)+SEAL_SALT;let h1=0x9e3779b9^s.length,h2=0x85ebca6b;
+  for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(36)+'.'+(h1>>>0).toString(36);
+}
+let walletTampered=false;
+const rawW=(()=>{const r=store.get('sf_wallet',null);if(!r||typeof r!=='object')return {};
+  const okNum=v=>v==null||(Number.isInteger(v)&&v>=0&&v<=50000000);
+  if(r.seal!==undefined){const sl=r.seal;delete r.seal;if(sl!==sealOf(r))walletTampered=true;}
+  else if(store.get('sf_k',null)==='1')walletTampered=true;
+  if(!okNum(r.coins)||!okNum(r.gems))walletTampered=true;
+  return walletTampered?{pid:r.pid,used:Array.isArray(r.used)?r.used:[]}:r;})();
+const wallet=Object.assign({coins:0,gems:0,owned:[],equip:[-1,-1],supplies:{},used:[],pid:'',orders:{},tanks:[],wk:{}},rawW);
+if(!wallet.wk||typeof wallet.wk!=='object'||Array.isArray(wallet.wk))wallet.wk={};
+if(!Array.isArray(wallet.tanks))wallet.tanks=[];
+const tankOk=c=>FREE.includes(c)||(wallet.tanks.includes(c)&&!!CLASSES[c]);
+
+/* Remembers the latest time the game has seen. If the device clock is moved back, daily rewards pause until real time catches up. */
+function clockOk(){return Date.now()>=(wallet.maxT||0)-3*3600000;}
+function writeWallet(){if(Date.now()>(wallet.maxT||0))wallet.maxT=Date.now();const o=JSON.parse(JSON.stringify(wallet));delete o.seal;o.seal=sealOf(o);store.set('sf_wallet',o);store.set('sf_k','1');if(cloudReady)cloudDirty();}
+/* Players from before the tank ladder already drove the 4 classic tanks for free, so they keep them */
+let welcome=false;
+if(!wallet.gf){if(rawW.pid&&!walletTampered){for(const c of CLASSIC)if(!wallet.tanks.includes(c))wallet.tanks.push(c);}else if(!rawW.pid){wallet.gems+=SETTINGS.welcomeGems;welcome=true;}wallet.gf=1;if(!/^[0-9A-Z]{8}$/.test(wallet.pid))wallet.pid=randCode(8);writeWallet();}
 if(!/^[0-9A-Z]{8}$/.test(wallet.pid))wallet.pid=randCode(8);
+for(const i of [0,1])if(!tankOk(cls[i]))cls[i]='rookie';
 if(!Array.isArray(wallet.equip))wallet.equip=[-1,-1];
-function saveWallet(){store.set('sf_wallet',wallet);renderWallet();}
+function saveWallet(){writeWallet();renderWallet();}
 let earned={coins:0,gems:0},supBonus={hp:0,wing:0};
 function reward(big){
-  const m=(campaign()&&EVT&&EVT.rw)?EVT.rw:1,c=Math.round((big?30:10)*m),g=Math.round((big?3:1)*m);
+  const R=SETTINGS.reward,m=((campaign()&&EVT&&EVT.rw&&clockOk())?EVT.rw:1)*(campaign()?{recruit:.8,veteran:1,ace:1.4}[diffKey]:1),c=Math.round((big?R.bossCoins:R.waveCoins)*m),g=Math.round((big?R.bossGems:R.waveGems)*m)+(campaign()&&objective!=='survival'?R.missionGems:0);
   wallet.coins+=c;wallet.gems+=g;earned.coins+=c;earned.gems+=g;saveWallet();
   return '+'+c+' coins · +'+g+(g>1?' gems':' gem');
 }
+/* Workshop: per-tank upgrades bought with coins, 5 levels each */
+const WK=[{n:'Engine',d:'+6% driving speed per level'},{n:'Armor',d:'+8% hull strength per level'},{n:'Loader',d:'6% faster reload per level'},{n:'Turret motor',d:'+15% turret turning speed per level'}];
+const WK_COST=SETTINGS.workshopCosts;
+const wkOf=k=>{const v=wallet.wk&&wallet.wk[k];return Array.isArray(v)&&v.length===4?v.map(x=>clamp(x|0,0,5)):[0,0,0,0];};
+function applyWk(t){const l=wkOf(t.kind);t.speed*=1+.06*l[0];t.maxHp*=1+.08*l[1];t.hp=t.maxHp;t.reloadTime*=Math.pow(.94,l[2]);t.trate*=1+.15*l[3];t.turnRate*=1+.05*l[3];}
 function applyLoadout(t){
+  applyWk(t);
   const ci=wallet.equip[t.pid],c=CANNONS[ci];
-  if(c&&wallet.owned.includes(ci)){t.cannon=c;t.dmg*=c.dmg;t.reloadTime*=c.rel;t.bs*=c.spd;}
+  if(c&&wallet.owned.includes(ci)){t.cannon=t.cannon?mergeGun(t.cannon,c):c;t.dmg*=c.dmg;t.reloadTime*=c.rel;t.bs*=c.spd;}
   if(campaign()&&supBonus.hp){t.maxHp+=supBonus.hp;t.hp=t.maxHp;}
 }
+/* A bought cannon on a tank that already has a special gun keeps the best of both */
+function mergeGun(g,c){const m=Object.assign({},c);for(const k of ['splash','pierce','bounce','seek','slow','burn','chain'])m[k]=Math.max(c[k]||0,g[k]||0);if(g.pellets>c.pellets){m.pellets=g.pellets;m.spread=g.spread;}return m;}
 function useSupplies(){
   supBonus={hp:0,wing:0};const used=[];
   if(mode==='versus')return used;
@@ -930,12 +1244,89 @@ function afterSupplies(used){
 
 /* ---------- Shop UI ---------- */
 const fmt=n=>Number(n).toLocaleString('en-IN');
-let shopFrom='menu',shopTab='cannons',confirmBuy=-1,confirmT=0,curPack=null;
-function renderWallet(){
+let shopFrom='menu',shopTab='garage',confirmBuy=-1,confirmT=0,curPack=null;
+function renderHist(){const el=document.getElementById('histList');if(!el)return;const h=Array.isArray(wallet.hist)?wallet.hist:[];el.innerHTML=h.length?'<ul class="hist">'+h.map(x=>'<li><b>'+new Date(x.t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</b> '+String(x.n).replace(/[<>&]/g,'')+': '+[x.g?'+'+fmt(x.g)+' gems':'',x.c?'+'+fmt(x.c)+' coins':''].filter(Boolean).join(', ')+'</li>').join('')+'</ul>':'No codes redeemed yet.';}
+/* ================= CLOUD SAVE =================
+   Sign in with Google (Firebase). Progress is saved to the player's own cloud record
+   and comes back on any device after signing in. Works only after firebase-config.js is filled in. */
+const CLOUD_CFG=(()=>{try{const c=typeof firebaseConfig!=='undefined'?firebaseConfig:null;return c&&c.apiKey&&c.projectId&&!/PASTE/i.test(c.apiKey)?c:null;}catch(e){return null;}})();
+const SYNC_KEYS=['sf_wallet','sf_best','sf_cls0','sf_cls1','sf_tut'];
+const cloud={on:false,user:null,timer:0,lastAt:0,busy:false,pending:null};
+const cmeta={get(){const m=store.get('sf_cloud',{});return m&&typeof m==='object'?m:{};},set(m){store.set('sf_cloud',m);}};
+function cloudCollect(){const d={};for(const k of SYNC_KEYS){try{const v=localStorage.getItem(k);if(v!=null)d[k]=v;}catch(e){}}return JSON.stringify(d);}
+function walletSummary(json){try{const d=typeof json==='string'?JSON.parse(json):json,w=JSON.parse(d.sf_wallet||'{}');return fmt(w.gems||0)+' gems · '+fmt(w.coins||0)+' coins\n'+(1+((w.tanks||[]).length))+' tanks · '+((w.owned||[]).length)+' cannons\nBest score '+fmt(+(d.sf_best||0)||0);}catch(e){return 'Unreadable save';}}
+function isFreshSave(){return !wallet.tanks.length&&!wallet.owned.length&&!wallet.used.length&&wallet.gems<=SETTINGS.welcomeGems+5&&wallet.coins<150&&!(store.get('sf_best',0)>0);}
+function loadCloudLib(){return new Promise((ok,no)=>{if(window.SFCloud)return ok();const sc=document.createElement('script');sc.src='cloud.js';sc.onload=()=>window.SFCloud?ok():no(new Error('no lib'));sc.onerror=()=>no(new Error('cloud.js missing'));document.head.appendChild(sc);});}
+function cloudSay(t){const el=document.getElementById('cloudMsg');if(el)el.textContent=t||'';}
+function renderCloud(){
+  if(!CLOUD_CFG)return;const u=cloud.user;
+  $('cloudBox').hidden=false;$('btnCloud').hidden=false;
+  $('btnCloud').textContent=u?'☁ '+(u.name?u.name.split(' ')[0]:'Signed in'):'Sign in to save';
+  $('btnSignIn').hidden=!!u;$('btnSignOut').hidden=!u;$('btnSyncNow').hidden=!u;$('btnCloudDel').hidden=!u;
+  const ago=cloud.lastAt?Math.max(0,Math.round((Date.now()-cloud.lastAt)/60000)):null;
+  $('cloudStatus').textContent=u?'Signed in as '+(u.name||'player')+(u.email?' ('+u.email+')':'')+'. Your progress saves to the cloud automatically'+(ago!=null?' · last saved '+(ago<1?'just now':ago+' min ago'):'')+'.':'Sign in with your Google account to keep your coins, gems, tanks and upgrades safe. Sign in on any phone or computer to get them back.';
+  updNudge();
+}
+async function cloudStart(){
+  if(!CLOUD_CFG||cloud.on)return;
+  try{await loadCloudLib();window.SFCloud.init(CLOUD_CFG);cloud.on=true;}catch(e){cloudSay('Cloud save is not available right now.');return;}
+  window.SFCloud.onUser(u=>{const was=cloud.user;cloud.user=u;renderCloud();if(u&&(!was||was.uid!==u.uid))cloudSignedIn(u);});
+}
+async function cloudSignedIn(u){
+  const m=cmeta.get();let doc;
+  try{doc=await window.SFCloud.load(u.uid);}catch(e){cloudSay('Could not reach the cloud. Your progress is still saved on this device and will upload when you are back online.');return;}
+  if(!doc||!doc.save){await cloudPush(0);return;}
+  if(m.uid===u.uid){
+    if(doc.rev===m.rev){if(m.dirty)await cloudPush(doc.rev);else{cloud.lastAt=doc.at||0;renderCloud();}return;}
+    if(doc.rev>m.rev){if(m.dirty)cloudAsk(doc);else cloudAdopt(doc);return;}
+    await cloudPush(doc.rev);return;
+  }
+  if(isFreshSave())cloudAdopt(doc);else cloudAsk(doc);
+}
+async function cloudPush(baseRev){
+  const u=cloud.user;if(!u)return;
+  if(cloud.busy){cloud.pending=true;return;}cloud.busy=true;
+  try{
+    if(baseRev==null){const doc=await window.SFCloud.load(u.uid),m=cmeta.get();baseRev=doc?doc.rev||0:0;if(doc&&m.uid===u.uid&&doc.rev!==m.rev){cloud.busy=false;cloudAsk(doc);return;}}
+    writeWalletQuiet();
+    const rev=(baseRev||0)+1,at=Date.now();
+    await window.SFCloud.save(u.uid,{v:1,rev,at,save:cloudCollect()});
+    cmeta.set({uid:u.uid,rev,dirty:false});cloud.lastAt=at;cloudSay('');renderCloud();
+  }catch(e){cmeta.set(Object.assign(cmeta.get(),{dirty:true}));cloudSay('Could not save to the cloud right now. It will try again.');}
+  cloud.busy=false;if(cloud.pending){cloud.pending=false;cloudDirty();}
+}
+let quietWrite=false;
+function writeWalletQuiet(){quietWrite=true;try{writeWallet();}finally{quietWrite=false;}}
+function cloudDirty(){
+  if(quietWrite||!cloud.user)return;const m=cmeta.get();if(m.uid===cloud.user.uid&&!m.dirty)cmeta.set(Object.assign(m,{dirty:true}));
+  clearTimeout(cloud.timer);cloud.timer=setTimeout(()=>cloudPush(),5000);
+}
+function cloudAdopt(doc){
+  let d;try{d=JSON.parse(doc.save);}catch(e){cloudSay('The cloud save could not be read.');return;}
+  try{
+    const w=JSON.parse(d.sf_wallet||'{}');const sl=w.seal;delete w.seal;
+    if(sl===sealOf(w)){w.used=[...new Set([...(w.used||[]),...wallet.used])];w.seal=sealOf(Object.assign({},w,{seal:undefined}));const w2=JSON.parse(JSON.stringify(w));delete w2.seal;w2.seal=sealOf(w2);d.sf_wallet=JSON.stringify(w2);}
+    for(const k of SYNC_KEYS){if(d[k]!=null)localStorage.setItem(k,d[k]);}
+    localStorage.setItem('sf_k','"1"');
+  }catch(e){cloudSay('The cloud save could not be loaded.');return;}
+  cmeta.set({uid:cloud.user.uid,rev:doc.rev||1,dirty:false});
+  toast('Cloud save loaded. Restarting the game…','#7fd3ff');setTimeout(()=>location.reload(),900);
+}
+function cloudAsk(doc){
+  $('cpCloudTxt').textContent=walletSummary(doc.save)+'\nSaved '+new Date(doc.at||0).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  writeWalletQuiet();$('cpLocalTxt').textContent=walletSummary({sf_wallet:localStorage.getItem('sf_wallet'),sf_best:localStorage.getItem('sf_best')});
+  $('cloudPick').hidden=false;$('cpCloud').focus();
+  $('cpCloud').onclick=()=>{$('cloudPick').hidden=true;cloudAdopt(doc);};
+  $('cpLocal').onclick=()=>{$('cloudPick').hidden=true;cloudPush(doc.rev||0);toast('This device\'s progress is now your cloud save','#7fd3ff');};
+  $('cpCancel').onclick=()=>{$('cloudPick').hidden=true;window.SFCloud.signOut();cmeta.set({});};
+}
+var cloudReady=true;
+function updNudge(){const n=document.getElementById('bkNudge');if(n)n.hidden=!!(cloudReady&&cloud.user)||!((wallet.used.length||wallet.gems>=60||wallet.tanks.length||wallet.owned.length)&&(!wallet.bk||Date.now()-wallet.bk>14*86400000));}
+function renderWallet(){updNudge();
   for(const id of ['wCoins','sCoins'])if($(id))$(id).textContent=fmt(wallet.coins);
   for(const id of ['wGems','sGems'])if($(id))$(id).textContent=fmt(wallet.gems);
   if($('walletTxt'))$('walletTxt').textContent=fmt(wallet.coins)+(wallet.coins===1?' coin · ':' coins · ')+fmt(wallet.gems)+(wallet.gems===1?' gem':' gems');
-  fillCannonSelects();
+  fillCannonSelects();fillTankSelects();
 }
 function fillCannonSelects(){
   for(const pid of [0,1]){
@@ -953,13 +1344,16 @@ function openShop(tab){
 }
 function closeShop(){showOnly(shopFrom);if(shopFrom==='menu')syncMenu();}
 function setShopTab(t){
+  t={tanks:'garage',workshop:'garage',cannons:'armory',supplies:'armory'}[t]||t;
+  if(APP_STORE&&t==='packs')t='garage';
+  if(!['garage','armory','packs','redeem'].includes(t))t='garage';
   shopTab=t;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));
-  for(const [id,k] of [['tabCannons','cannons'],['tabSupplies','supplies'],['tabPacks','packs'],['tabRedeem','redeem']])$(id).hidden=k!==t;
+  for(const [id,k] of [['hWorkshop','garage'],['tabWorkshop','garage'],['hTanks','garage'],['tabTanks','garage'],['hCannons','armory'],['tabCannons','armory'],['hSupplies','armory'],['tabSupplies','armory'],['tabPacks','packs'],['tabRedeem','redeem']])$(id).hidden=k!==t;
 }
 function bar(label,v){return '<div class="sbar"><span>'+label+'</span><i><b style="width:'+Math.round(clamp(v,0.04,1)*100)+'%"></b></i></div>';}
 function renderShop(){
-  renderWallet();
+  renderWallet();renderHist();renderTanks();renderWorkshop();
   $('pidTxt').textContent=wallet.pid;
   const two=mode!=='solo';
   $('tabCannons').innerHTML=CANNONS.map(c=>{
@@ -982,6 +1376,73 @@ function renderShop(){
   $('packGrid').innerHTML=PACKS.map(p=>'<button class="pack" data-pack="'+p.id+'">'+(p.tag?'<span class="ptag">'+p.tag+'</span>':'')+
     '<span class="pname">'+p.name+'</span><span class="pget">'+(p.gems?'<i class="gem"></i>'+fmt(p.gems)+' gems':'')+(p.gems&&p.coins?'<br>':'')+(p.coins?'<i class="coin"></i>'+fmt(p.coins)+' coins':'')+'</span><span class="pinr">₹'+p.inr+'</span></button>').join('');
 }
+/* ---------- Garage (tank shop) ---------- */
+function tankSvg(T,P,bar){
+  const sc=T.r/18,L=56*sc,Wd=44*sc,cx=58,cy=33,tw=Wd*.3,b=T.barrel*18*sc,bw=Math.max(3,(T.thick||.24)*18*sc);
+  let o='<svg viewBox="0 0 130 66" aria-hidden="true">';
+  for(const s of [-1,1])o+='<rect x="'+(cx-L/2)+'" y="'+(s<0?cy-Wd/2:cy+Wd/2-tw)+'" width="'+L+'" height="'+tw+'" rx="3" fill="#1d1e1a" stroke="#55544b"/>';
+  o+='<rect x="'+(cx-L*.44)+'" y="'+(cy-Wd*.34)+'" width="'+(L*.88)+'" height="'+(Wd*.68)+'" rx="4" fill="'+P.color+'" stroke="#000" stroke-opacity=".6"/>';
+  const lats=T.twin?[-6*sc,6*sc]:[0];
+  for(const ly of lats){
+    if(T.rocket)o+='<rect x="'+(cx+1)+'" y="'+(cy+ly-8*sc)+'" width="'+(19*sc)+'" height="'+(16*sc)+'" rx="2" fill="'+P.dark+'" stroke="#000"/>';
+    else o+='<rect x="'+(cx+4)+'" y="'+(cy+ly-bw/2)+'" width="'+b+'" height="'+bw+'" fill="'+(bar||P.dark)+'" stroke="#000" stroke-opacity=".6"/>';
+  }
+  o+=T.box?'<rect x="'+(cx-11*sc)+'" y="'+(cy-10*sc)+'" width="'+(21*sc)+'" height="'+(20*sc)+'" rx="3" fill="'+P.light+'" stroke="#000" stroke-opacity=".6"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="'+(10.5*sc)+'" fill="'+P.light+'" stroke="#000" stroke-opacity=".6"/>';
+  o+='<circle cx="'+(cx-3*sc)+'" cy="'+(cy-4*sc)+'" r="'+(2.2*sc)+'" fill="'+P.mark+'"/>';
+  return o+'</svg>';
+}
+const tankFire=T=>T.dmg*(T.gun&&T.gun.pellets?T.gun.pellets*.7:1)*(T.rocket?2:1)*(1+(T.splash||0)/90)*(T.gun&&(T.gun.chain||T.gun.burn||T.gun.seek||T.gun.pierce||T.gun.slow)?1.25:1)*(T.blife?.5:1)/T.reload;
+const MAXFIRE=Math.max(...FREE.concat(GARAGE.map(g=>g.id)).map(k=>tankFire(TYPES[k])));
+let confirmTank='';
+function renderTanks(){
+  const two=mode!=='solo';
+  $('tabTanks').innerHTML='<p class="hint" style="grid-column:1/-1;margin:0">You start with the free Rookie, the weakest tank. Each tank here costs '+SETTINGS.tankStep+' gems more than the one before it and is stronger. Buy once and keep it forever.</p>'+GARAGE.map((g,i)=>{
+    const T=TYPES[g.id],own=wallet.tanks.includes(g.id),u0=cls[0]===g.id,u1=cls[1]===g.id;let btns='';
+    if(!own){const can=wallet.gems>=g.cost;
+      btns='<button class="btn small'+(can?'':' ghost')+'" data-tbuy="'+g.id+'"'+(can?'':' disabled')+'>'+(confirmTank===g.id?'Tap again to buy':('Buy · '+fmt(g.cost)+' gems'))+'</button>'+(can?'':'<span class="need">Need '+fmt(g.cost-wallet.gems)+' more gems</span>');}
+    else{btns='<button class="btn small'+(u0?' ghost':'')+'" data-tuse="'+g.id+'" data-p="0"'+(u0?' disabled':'')+'>'+(u0?'Driving'+(two?' P1':''):'Drive'+(two?' P1':''))+'</button>';
+      if(two)btns+='<button class="btn small'+(u1?' ghost':'')+'" data-tuse="'+g.id+'" data-p="1"'+(u1?' disabled':'')+'>'+(u1?'Driving P2':'Drive P2')+'</button>';}
+    const chips=[];if(T.twin)chips.push('Twin cannons');if(T.rocket)chips.push('Homing rockets');if(T.splash)chips.push('Explosive');if(T.crush)chips.push('Smashes cover');if(T.regen)chips.push('Self repair');
+    if(T.gun){const k=T.gun;if(k.seek)chips.push('Homing');if(k.slow)chips.push('Freeze');if(k.burn)chips.push('Fire');if(k.chain)chips.push('Lightning');if(k.pierce)chips.push('Pierce '+k.pierce);if(k.pellets>1)chips.push('Flamethrower');}
+    return '<div class="ccard'+(own?' own':'')+'"><div class="chead"><span class="cno">Tank '+String(i+1).padStart(2,'0')+'</span><span class="cprice"><i class="gem"></i>'+fmt(g.cost)+'</span></div>'+
+      '<div class="tprev">'+tankSvg(T,g.pal||PAL.p1,T.gun&&T.gun.bar)+'</div><b class="cname">'+g.n+'</b><p class="cdesc">'+g.d+'</p><div class="chips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div>'+
+      bar('Armor',T.hp/260)+bar('Speed',T.speed/215)+bar('Firepower',tankFire(T)/MAXFIRE)+'<div class="cbtns">'+btns+'</div></div>';
+  }).join('');
+}
+let wkTank=null;
+function renderWorkshop(){
+  const mine=['rookie'].concat(GARAGE.filter(g=>wallet.tanks.includes(g.id)).map(g=>g.id));
+  if(!mine.includes(wkTank))wkTank=mine.includes(cls[0])?cls[0]:'rookie';
+  const l=wkOf(wkTank);
+  let h='<p class="hint">Upgrade each tank you own with coins. Upgrades stay on that tank forever and work in every mode.</p>'+
+    '<label class="lbl" for="wkSel">Tank</label><select class="sel" id="wkSel">'+mine.map(k=>'<option value="'+k+'"'+(k===wkTank?' selected':'')+'>'+TNAME[k]+'</option>').join('')+'</select><div class="wkrows">';
+  WK.forEach((w,i)=>{const lv=l[i],cost=WK_COST[lv],max=lv>=5,can=!max&&wallet.coins>=cost;
+    h+='<div class="wkrow"><div><b>'+w.n+'</b><span class="hint">'+w.d+'</span></div><div class="pips" aria-label="Level '+lv+' of 5">'+[0,1,2,3,4].map(j=>'<i class="'+(j<lv?'on':'')+'"></i>').join('')+'</div>'+
+      (max?'<span class="maxed">Max level</span>':'<button class="btn small'+(can?'':' ghost')+'" data-wk="'+i+'"'+(can?'':' disabled')+'>Upgrade · '+fmt(cost)+' coins</button>')+'</div>';});
+  h+='</div><div class="tstats">'+statsHtml(wkTank)+'</div>';
+  $('tabWorkshop').innerHTML=h;
+}
+function buyWk(i){
+  const l=wkOf(wkTank),lv=l[i];if(lv>=5)return;const cost=WK_COST[lv];if(wallet.coins<cost)return;
+  wallet.coins-=cost;l[i]=lv+1;wallet.wk[wkTank]=l;saveWallet();sfx('pickup');renderShop();syncMenu();
+  toast(TNAME[wkTank]+' '+WK[i].n+' level '+(lv+1),'#f2b134');
+}
+function buyTank(id){
+  const g=GARAGE.find(x=>x.id===id);if(!g||wallet.tanks.includes(id)||wallet.gems<g.cost)return;
+  if(confirmTank!==id||now-confirmT>4){confirmTank=id;confirmT=now;renderShop();return;}
+  wallet.gems-=g.cost;wallet.tanks.push(id);confirmTank='';cls[0]=id;store.set('sf_cls0',id);saveWallet();sfx('pickup');renderShop();toast(g.n+' is in your garage','#f2b134');
+}
+function useTank(id,p){if(!tankOk(id))return;cls[p]=id;store.set('sf_cls'+p,id);renderShop();}
+function fillTankSelects(){
+  const mine=['rookie'].concat(GARAGE.filter(g=>wallet.tanks.includes(g.id)).map(g=>g.id));
+  const html=mine.map(k=>'<option value="'+k+'">'+TNAME[k]+(k==='rookie'?' (free starter)':'')+'</option>').join('');
+  for(const p of [0,1]){const sel=$('tk'+p);if(!sel)continue;
+    if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html;}
+    sel.value=mine.includes(cls[p])?cls[p]:'rookie';
+  }
+  const next=GARAGE.find(g=>!wallet.tanks.includes(g.id));
+  $('btnGarage').textContent=next?'Next: '+next.n+' · '+next.cost+' gems':'All tanks owned';
+}
 function buyCannon(i){
   const c=CANNONS[i];if(!c||wallet.owned.includes(i)||wallet.gems<c.cost)return;
   if(confirmBuy!==i||now-confirmT>4){confirmBuy=i;confirmT=now;renderShop();return;}
@@ -999,17 +1460,60 @@ function drawQR(cv,text){
 }
 function openPay(id){
   const p=PACKS.find(x=>x.id===id);if(!p)return;curPack=p;
-  const order='SF-'+wallet.pid+'-'+p.id;
+  if(!wallet.orders||typeof wallet.orders!=='object')wallet.orders={};
+  let od=wallet.orders[p.id];
+  if(!od||!/^[0-9A-Z]{4}$/.test(od.ref)||Date.now()-od.t>3*86400000){od={ref:randCode(4),t:Date.now()};wallet.orders[p.id]=od;writeWallet();}
+  const order='SF-'+wallet.pid+'-'+p.id+'-'+od.ref;
   $('payTag').textContent=p.name;
   $('payTitle').textContent=[p.gems?fmt(p.gems)+' gems':'',p.coins?fmt(p.coins)+' coins':''].filter(Boolean).join(' + ');
   $('payAmt').textContent='₹'+p.inr;$('payAmt2').textContent='₹'+p.inr;
   $('payOrder').textContent=order;$('payPid').textContent=wallet.pid;
   const ready=!!PAY.upiId;
-  $('qrCv').hidden=!ready;$('qrOff').hidden=ready;$('payLink').hidden=!ready;
-  $('payUpi').textContent=ready?'UPI ID: '+PAY.upiId:'';
+  $('payUpi').hidden=true;$('btnShowUpi').hidden=false;
+  $('utrIn').value=od.utr||'';checkUtr();
   if(ready){const link=upiLink(p,order);drawQR($('qrCv'),link);$('payLink').href=link;}
   showOnly('payScr');
 }
+function checkUtr(){
+  const v=$('utrIn').value.replace(/\s+/g,''),ok=/^\d{12}$/.test(v);
+  $('btnSendPay').disabled=!ok;
+  $('utrMsg').textContent=!v?'Enter the ID after you pay.':ok?'Looks right. Tap Send to Steel Fang.':'The UPI transaction ID is exactly 12 digits.';
+  return ok?v:null;
+}
+function sendPayment(){
+  const utr=checkUtr(),p=curPack;if(!utr||!p)return;
+  const od=wallet.orders[p.id];if(od){od.utr=utr;writeWallet();}
+  const order=$('payOrder').textContent;
+  const txt='Steel Fang purchase\nOrder code: '+order+'\nPack: '+p.name+'\nAmount paid: ₹'+p.inr+'\nUPI transaction ID: '+utr+'\n(Screenshot attached)';
+  const url='https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(txt);
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();
+  $('utrMsg').textContent='Opening WhatsApp. Attach the payment screenshot and press send. Your gift code comes back on WhatsApp.';
+}
+/* ---------- Backup codes: the whole save, sealed so it cannot be edited ---------- */
+function makeBackup(){
+  wallet.bk=Date.now();writeWallet();$('bkNudge').hidden=true;
+  const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sf_/.test(k)&&k!=='sf_k')data[k]=localStorage.getItem(k);}}catch(e){}
+  data.sf_wallet=JSON.stringify(Object.assign(JSON.parse(JSON.stringify(wallet)),{seal:undefined}));
+  const w=JSON.parse(data.sf_wallet);delete w.seal;w.seal=sealOf(w);data.sf_wallet=JSON.stringify(w);
+  const body=JSON.stringify({v:1,t:Date.now(),d:data});
+  const b=btoa(unescape(encodeURIComponent(body))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'SFSAVE-'+b+'.'+sealOf({b});
+}
+function restoreBackup(raw){
+  const m=String(raw||'').replace(/\s+/g,'').match(/^SFSAVE-([A-Za-z0-9_-]+)\.([0-9a-z]+\.[0-9a-z]+)$/);
+  const say=t=>{$('backupMsg').textContent=t;};
+  if(!m)return say('That is not a backup code. It starts with SFSAVE-.');
+  if(sealOf({b:m[1]})!==m[2])return say('This backup code was changed or is incomplete. Copy the whole code again.');
+  let o;try{o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){return say('This backup code could not be read.');}
+  const w=JSON.parse(o.d.sf_wallet||'{}');const sl=w.seal;delete w.seal;
+  if(!sl||sl!==sealOf(w))return say('This backup code was changed or is incomplete.');
+  if(!confirmRestore){confirmRestore=true;say('Restoring replaces the progress on this device with the backup from '+new Date(o.t).toLocaleString('en-IN')+'. Tap Restore again to continue.');return;}
+  const used=new Set([...(w.used||[]),...wallet.used]);w.used=[...used];
+  for(const k in o.d)if(/^sf_/.test(k)&&k!=='sf_wallet'&&k!=='sf_k')try{localStorage.setItem(k,o.d[k]);}catch(e){}
+  Object.keys(wallet).forEach(k=>delete wallet[k]);Object.assign(wallet,{coins:0,gems:0,owned:[],equip:[-1,-1],supplies:{},used:[],pid:'',orders:{},tanks:[]},w);
+  writeWallet();say('Progress restored. Reloading…');setTimeout(()=>location.reload(),900);
+}
+let confirmRestore=false;
 function copyText(text,btn){
   const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500);};
   try{navigator.clipboard.writeText(text).then(done,()=>selectEl(btn.previousElementSibling));}catch(e){selectEl(btn.previousElementSibling);}
@@ -1035,16 +1539,20 @@ async function redeem(raw){
   const [,pid,pack,nonce]=parts,grant=packGrant(pack);
   if(pid!==wallet.pid)return msg('This code was made for player ID '+pid+'. Your player ID is '+wallet.pid+'. Ask the seller for a code for your ID.');
   if(!grant)return msg('This code is for a pack this version of the game does not have. Update the game and try again.');
-  if(wallet.used.includes(nonce))return msg('This gift code has already been redeemed on this device.');
+  if(wallet.used.includes(nonce))return msg('This gift code has already been used.');
   if(!(window.crypto&&crypto.subtle))return msg('Redeeming needs a secure (https) page. Open the game from its web link and try again.');
   try{
     const key=await crypto.subtle.importKey('jwk',GIFT_KEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u.dec(m[2]),b64u.dec(m[1]));
     if(!ok)return msg('This gift code is not genuine. Only codes from the seller work.');
   }catch(e){return msg('Could not check this code on this device. Try another browser.');}
-  wallet.gems+=grant.gems;wallet.coins+=grant.coins;wallet.used.push(nonce);saveWallet();
+  wallet.gems+=grant.gems;wallet.coins+=grant.coins;wallet.used.push(nonce);
+  if(wallet.orders&&wallet.orders[pack]&&nonce.indexOf(wallet.orders[pack].ref)===0)delete wallet.orders[pack];
+  saveWallet();
   $('giftIn').value='';sfx('clear');renderShop();
-  msg('Redeemed '+grant.name+': '+[grant.gems?'+'+fmt(grant.gems)+' gems':'',grant.coins?'+'+fmt(grant.coins)+' coins':''].filter(Boolean).join(', ')+'. Thank you for supporting Steel Fang!');
+  msg('Redeemed '+grant.name+': '+[grant.gems?'+'+fmt(grant.gems)+' gems':'',grant.coins?'+'+fmt(grant.coins)+' coins':''].filter(Boolean).join(', ')+'. Thank you for supporting Steel Fang! Now tap Copy backup code below so you never lose your purchase.');
+  if(!Array.isArray(wallet.hist))wallet.hist=[];wallet.hist.unshift({t:Date.now(),n:grant.name,g:grant.gems||0,c:grant.coins||0,o:nonce.slice(0,4)});wallet.hist=wallet.hist.slice(0,50);
+  wallet.bk=0;writeWallet();renderHist();
 }
 
 
@@ -1063,6 +1571,9 @@ const EVENTS=[
   {id:'squad',name:'Squad Day',desc:'A free extra wingman joins you, and all wingmen hit 40% harder.',mods:{wing:1,wingDmg:1.4},rw:1},
   {id:'glass',name:'Glass Cannon',desc:'You deal double damage but have half the hull.',mods:{pDmg:2,pHp:.5},rw:2},
   {id:'frozen',name:'Frozen Front',desc:'Every battle is on the Winter map, and the snow slows enemy tanks.',mods:{biome:3,eSpeed:.85},rw:1},
+  {id:'firestorm',name:'Firestorm',desc:'Pyro flamethrower tanks attack from the first wave. Keep your distance.',mods:{force:{pyro:.4}},rw:1.5},
+  {id:'snipers',name:'Sniper Alley',desc:'Long-range sniper tanks hide behind cover. Stay behind walls and flank them.',mods:{force:{sniper:.35,medic:.1}},rw:1.5},
+  {id:'storm',name:'Lightning Storm',desc:'Tesla and Cryo tanks roll out together from wave 1.',mods:{force:{tesla:.25,cryo:.25}},rw:1.5},
   {id:'fire',name:'Ring of Fire',desc:'Every battle is on the Volcanic map.',mods:{biome:4},rw:1.5},
 ];
 const TRI=['#ff9933','#ffffff','#138808'];
@@ -1111,12 +1622,12 @@ let EVT=eventFor(new Date()),CHALS=challengesFor(new Date());
 const evm=k=>(mode!=='versus'&&EVT&&EVT.mods)?EVT.mods[k]:undefined;
 function ensureDay(){
   const today=dkey(new Date());
-  if(!wallet.daily||wallet.daily.day!==today){wallet.daily={day:today,prog:{},done:[]};store.set('sf_wallet',wallet);}
+  if(!wallet.daily||wallet.daily.day!==today){wallet.daily={day:today,prog:{},done:[]};writeWallet();}
   if(state!=='play'&&state!=='paused'&&state!=='upgrade'){EVT=eventFor(new Date());CHALS=challengesFor(new Date());}
 }
 ensureDay();
 function dprog(k,v,max){
-  if(state!=='play'||!campaign())return;
+  if(state!=='play'||!campaign()||!clockOk())return;
   ensureDay();
   const D=wallet.daily;let changed=false;
   for(const c of CHALS){
@@ -1175,6 +1686,7 @@ function loginState(){
 }
 function collectLogin(){
   const s=loginState();if(s.claimed)return;
+  if(!clockOk()){toast('Your device date and time look wrong. Set them correctly to collect rewards.','#e2553b');return;}
   const [c,g]=LOGIN[s.day];wallet.coins+=c;wallet.gems+=g;wallet.streak=s.streak;wallet.lastLogin=dkey(new Date());saveWallet();sfx('pickup');renderEvent();
 }
 function renderEvent(){
@@ -1182,6 +1694,7 @@ function renderEvent(){
   ensureDay();
   $('evTag').textContent=(EVT.festival?'Festival event':'Today’s event')+' · new event in '+untilMidnight();
   $('evName').textContent=EVT.name;$('evDesc').textContent=EVT.desc;
+  $('evMiniName').textContent=EVT.name;$('evMiniRw').textContent=EVT.rw&&EVT.rw>1?'· rewards ×'+EVT.rw:'';
   $('evRw').textContent=EVT.rw&&EVT.rw!==1?'Rewards ×'+EVT.rw:'Normal rewards';
   $('evCard').classList.toggle('fest',!!EVT.festival);
   const D=wallet.daily;
@@ -1191,8 +1704,9 @@ function renderEvent(){
   const L=loginState();
   $('evStreak').innerHTML=LOGIN.map((r,i)=>'<span class="sd'+(i<L.day||(i===L.day&&L.claimed)?' got':'')+(i===L.day?' cur':'')+'" title="Day '+(i+1)+': '+r[0]+' coins'+(r[1]?', '+r[1]+' gems':'')+'"><b>Day '+(i+1)+'</b><small><i class="coin"></i>'+r[0]+'</small>'+(r[1]?'<small><i class="gem"></i>'+r[1]+'</small>':'')+'</span>').join('');
   const [lc,lg]=LOGIN[L.day];
-  $('btnLogin').disabled=L.claimed;
+  $('btnLogin').disabled=L.claimed;$('evDot').hidden=!!L.claimed;
   $('btnLogin').textContent=L.claimed?'Collected today':'Collect day '+(L.day+1)+': '+lc+' coins'+(lg?' + '+lg+(lg>1?' gems':' gem'):'');
+  if(!L.claimed&&!clockOk()){$('btnLogin').disabled=true;$('btnLogin').textContent='Set your device date and time correctly to collect';$('evDot').hidden=true;}
   $('evNext').innerHTML=[1,2,3].map(i=>{const d=addDays(new Date(),i),e=eventFor(d);return '<span><b>'+(i===1?'Tomorrow':DAYN[d.getDay()])+'</b> '+e.name+'</span>';}).join('');
 }
 setInterval(()=>{if(state==='menu'||state==='over'){const before=EVT.id;ensureDay();if(EVT.id!==before&&state==='menu')initMenu();}if(state==='menu')renderEvent();},1000);
@@ -1321,7 +1835,9 @@ function ensureAudio(){
   if(actx){if(actx.state==='suspended')actx.resume();return;}
   try{
     actx=new (window.AudioContext||window.webkitAudioContext)();
-    master=actx.createGain();master.gain.value=muted?0:.5;master.connect(actx.destination);
+    master=actx.createGain();master.gain.value=muted?0:.5*vol/100;
+    /* Limiter: stops loud late-wave battles from crackling */
+    const lim=actx.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=8;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.2;master.connect(lim);lim.connect(actx.destination);
     noiseBuf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }catch(e){actx=null;}
 }
@@ -1338,8 +1854,34 @@ function noise(dur,f0,f1,vol,type,attack=0){
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+dur+.05);
 }
+/* Battle music: a simple drum and bass loop made by code. It plays only during battles. */
+let musicOn=store.get('sf_music',true)!==false,musGain=null,musNext=0,musStep=0;
+const BASSLINE=[45,45,48,45,43,43,40,43];
+function mHit(t,f0,f1,dur,vol,type){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(musGain);o.start(t);o.stop(t+dur+.02);}
+function mNoise(t,freq,dur,vol){const src=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();src.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(f);f.connect(g);g.connect(musGain);src.start(t,Math.random());src.stop(t+dur+.02);}
+function mBass(t,freq,dur){const o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type='sawtooth';o.frequency.value=freq;f.type='lowpass';f.frequency.value=420;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(f);f.connect(g);g.connect(musGain);o.start(t);o.stop(t+dur+.02);}
+function musicTick(){
+  if(!actx||!musicOn||muted||state!=='play'||document.hidden){musNext=0;return;}
+  try{
+    if(!musGain){musGain=actx.createGain();musGain.gain.value=.17;musGain.connect(master);}
+    const boss=tanks.some(t=>t.alive&&(t.kind==='boss'||t.kind==='juggernaut')),spb=60/(boss?124:104)/4;
+    if(musNext<actx.currentTime)musNext=actx.currentTime+.06;
+    while(musNext<actx.currentTime+.3){
+      const st=musStep%16,bar=Math.floor(musStep/16)%8,t=musNext;
+      if(st===0||st===8||(st===10&&bar%2===1))mHit(t,130,42,.28,.9,'sine');
+      if(st===4||st===12)mNoise(t,1600,.16,.32);
+      if(st%2===0||boss)mNoise(t,7000,.04,st%4===2?.1:.05);
+      if(st%4===0)mBass(t,440*Math.pow(2,(BASSLINE[bar]+(st===12?7:0)-69)/12),spb*3.6);
+      musStep++;musNext+=spb;
+    }
+  }catch(e){}
+}
+setInterval(musicTick,100);
+const sfxLast={},sfxCnt={};
 function sfx(name,vol=1){
   if(!actx||muted||state==='menu'||vol<=0)return;
+  /* Voice limit: at most 3 copies of the same sound in 40 ms */
+  {const tn=actx.currentTime;if(tn-(sfxLast[name]||-1)<.04){if(++sfxCnt[name]>2)return;}else sfxCnt[name]=0;sfxLast[name]=tn;}
   try{
     switch(name){
       case 'shot':noise(.22,2400,300,.55);tone(.16,140,45,.5);break;
@@ -1363,7 +1905,7 @@ function sfx(name,vol=1){
 }
 function volAt(x,y){return clamp(1-Math.hypot(x-cam.x,y-cam.y)/1000,.12,1);}
 function setMuted(m){
-  muted=m;store.set('sf_muted',m);if(master)master.gain.value=m?0:.5;
+  muted=m;store.set('sf_muted',m);if(master)master.gain.value=m?0:.5*vol/100;
   $('sndWave').style.display=m?'none':'';$('sndX').style.display=m?'':'none';
   $('btnSound').setAttribute('aria-label',m?'Unmute sound':'Mute sound');
 }
@@ -1373,8 +1915,9 @@ const keys={};const mouse={x:0,y:0,down:false,active:false,moved:-99};
 let touchMode=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 const sticks={move:{id:null,ox:0,oy:0,x:0,y:0},aim:{id:null,ox:0,oy:0,x:0,y:0}};
 const STICK_R=56;let now=0;
-const GAME_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter','NumpadEnter','ShiftRight','KeyQ','KeyE','KeyK','KeyL','KeyF']);
-const P1_AIR=new Set(['KeyQ','KeyE']),P2_AIR=new Set(['ShiftRight','KeyK','Numpad1']);
+const GAME_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter','NumpadEnter','ShiftRight','KeyQ','KeyE','KeyR','KeyF','KeyI','KeyJ','KeyK','KeyL','KeyU','KeyO','Semicolon','Quote','Slash']);
+/* Split keyboard: Player 1 on the left (WASD), Player 2 on the right (IJKL), each with turret keys, fire and air strike */
+const P1_AIR=new Set(['KeyR']),P2_AIR=new Set(['Quote','ShiftRight','Numpad1']);
 window.addEventListener('keydown',e=>{
   if(state==='play'&&GAME_KEYS.has(e.code))e.preventDefault();
   keys[e.code]=true;
@@ -1450,16 +1993,19 @@ function readInput(pid){
   if(pid===0){
     r.mx=(keys.KeyD?1:0)-(keys.KeyA?1:0);r.my=(keys.KeyS?1:0)-(keys.KeyW?1:0);
     if(!two){r.mx+=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);r.my+=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);}
-    r.fire=!!(keys.Space||keys.KeyF||(!two&&(keys.Enter||keys.KeyL)));
-    if(mouse.active&&!touchMode&&(!two||now-mouse.moved<2.5||mouse.down)){const w=toWorld(mouse.x,mouse.y);const t=humanTank(0);if(t)r.aim=Math.atan2(w.y-t.y,w.x-t.x);}
+    r.fire=!!(keys.Space||keys.KeyF||(!two&&keys.Enter));
+    r.tq=(keys.KeyE?1:0)-(keys.KeyQ?1:0);
+    if(!r.tq&&mouse.active&&!touchMode&&(!two||now-mouse.moved<2.5||mouse.down)){const w=toWorld(mouse.x,mouse.y);const t=humanTank(0);if(t)r.aim=Math.atan2(w.y-t.y,w.x-t.x);}
     if(mouse.down&&!touchMode)r.fire=true;
   }else{
-    r.mx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);r.my=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
-    r.fire=!!(keys.Enter||keys.NumpadEnter||keys.Numpad0||keys.KeyL);
+    r.mx=(keys.ArrowRight||keys.KeyL?1:0)-(keys.ArrowLeft||keys.KeyJ?1:0);r.my=(keys.ArrowDown||keys.KeyK?1:0)-(keys.ArrowUp||keys.KeyI?1:0);
+    r.fire=!!(keys.Semicolon||keys.Enter||keys.NumpadEnter||keys.Numpad0);
+    r.tq=(keys.KeyO?1:0)-(keys.KeyU?1:0);
   }
+  if(r.tq){const t=humanTank(pid);if(t)r.aim=t.turret+r.tq*.06;}
   const p=padFor(pid);
   if(p){
-    const ax=i=>Math.abs(p.axes[i]||0)>.2?p.axes[i]:0,b=i=>!!(p.buttons[i]&&p.buttons[i].pressed);
+    const ax=i=>Math.abs(p.axes[i]||0)>DEADZ[deadZ]?p.axes[i]:0,b=i=>!!(p.buttons[i]&&p.buttons[i].pressed);
     const lx=ax(0),ly=ax(1);if(lx||ly){r.mx=lx;r.my=ly;}
     const rx=ax(2),ry=ax(3);if(Math.hypot(rx,ry)>.35)r.aim=Math.atan2(ry,rx);
     if(b(7)||b(6)||b(0))r.fire=true;
@@ -1487,6 +2033,8 @@ function airButtons(){
   const side=Math.max(90,vw*.16),y=vh-100-STICK_R-62;
   if(mode==='solo'){if(humanTank(0))out.push({pid:0,x:vw-side,y});}
   else{if(humanTank(0))out.push({pid:0,x:side,y});if(humanTank(1))out.push({pid:1,x:vw-side,y});}
+  /* On short screens (phones held sideways) keep the AIR button off the minimap */
+  if(showMM){const m=mmSize(),mx=vw-m.w-16,my=104,mb=112+m.h;for(const b of out){if(b.x+40>mx&&b.y-40<mb&&b.y+40>my)b.x=mx-46;}}
   return out;
 }
 
@@ -1531,6 +2079,9 @@ function tankTick(t,dt){
     if(t.buffs.shield<=0){t.hp-=t.burnDps*dt;if(t.hp<=0&&t.alive){kill(t,t.burnSrc);return;}}}
   t.reload-=dt;t.recoil=Math.max(0,t.recoil-dt*30);t.hitFlash-=dt;for(const k in t.buffs)t.buffs[k]=Math.max(0,t.buffs[k]-dt);
   if(t.pid>=0&&campaign()&&upg.regen)t.hp=Math.min(t.maxHp,t.hp+1.5*upg.regen*dt);
+  if(t.T.bunker){t.x=t.bx;t.y=t.by;t.v=t.vx=t.vy=0;}
+  if(t.T.regen&&t.hp<t.maxHp)t.hp=Math.min(t.maxHp,t.hp+t.T.regen*dt);
+  if(t.T.heal){t.healT=(t.healT||0)-dt;if(t.healT<=0){t.healT=.5;for(const o of tanks)if(o!==t&&o.alive&&o.team===t.team&&o.hp<o.maxHp&&Math.hypot(o.x-t.x,o.y-t.y)<220){o.hp=Math.min(o.maxHp,o.hp+t.T.heal*.5);for(let k=0;k<3;k++)addPart({t:'spark',x:o.x+rand(-o.r,o.r),y:o.y+rand(-o.r,o.r),vx:0,vy:-40,life:.5,max:.5,size:2.5,drag:1,color:'120,255,140'});}}}
   if(t.hp<t.maxHp*.4&&Math.random()<dt*(t.hp<t.maxHp*.2?14:6))addPart({t:'smoke',x:t.x+rand(-5,5),y:t.y+rand(-5,5),vx:rand(-8,8),vy:rand(-14,-4),life:1.1,max:1.1,size:rand(4,7),grow:16,drag:.8,color:'40,36,32'});
 }
 function shoot(t){
@@ -1546,12 +2097,12 @@ function shoot(t){
   if(C&&C.pellets>1){spreads=[];for(let i=0;i<C.pellets;i++)spreads.push((i-(C.pellets-1)/2)*C.spread);}
   if(t.buffs.spread>0)spreads=spreads.length>2?spreads.map(s=>s*1.4):[...spreads.map(s=>s-.16),...spreads,...spreads.map(s=>s+.16)];
   const splash=(T.splash||0)+(C?C.splash:0)+(isH&&campaign()&&upg.splash?30+upg.splash*12:0);
-  for(const s of spreads)bullets.push({x:mx,y:my,vx:Math.cos(a+s)*t.bs,vy:Math.sin(a+s)*t.bs,team:t.team,owner:t,dmg,r:t.br*(C?Math.min(1.35,.85+C.thick*.25):1),life:1.5,splash,rail:t.kind==='lancer'||(!!C&&C.pierce>=3),
+  for(const s of spreads)bullets.push({x:mx,y:my,vx:Math.cos(a+s)*t.bs,vy:Math.sin(a+s)*t.bs,team:t.team,owner:t,dmg,r:t.br*(C?Math.min(1.35,.85+C.thick*.25):1),life:T.blife||1.5,splash,rail:t.kind==='lancer'||(!!C&&C.pierce>=3),
     col:C?C.col:null,pierce:C?C.pierce:0,bounce:C?C.bounce:0,seek:C?C.seek:0,slow:C?C.slow:0,burn:C?C.burn:0,chain:C?C.chain:0});
   t.reload=t.reloadTime*(t.buffs.rapid>0?.4:1);t.recoil=t.r*.35;t.v-=isH?20:10;
   parts.push({t:'flash',x:mx,y:my,vx:0,vy:0,life:.08,max:.08,size:t.r*1.3});
   for(let i=0;i<4;i++)addPart({t:'smoke',x:mx,y:my,vx:Math.cos(a)*rand(20,70)+rand(-15,15),vy:Math.sin(a)*rand(20,70)+rand(-15,15),life:.5,max:.5,size:rand(4,7),grow:18,drag:3,color:'200,195,180'});
-  if(isH){shake=Math.max(shake,t.kind==='lancer'||t.kind==='mammoth'?5:3);sfx(t.kind==='lancer'?'rail':'shot');}else sfx('eshot',volAt(t.x,t.y));
+  if(isH){shake=Math.max(shake,t.kind==='lancer'||t.kind==='mammoth'?5:3);if(t.dmg>=40)buzz(35);sfx(t.kind==='lancer'?'rail':'shot');}else sfx('eshot',volAt(t.x,t.y));
 }
 function lob(e,T,d,A){
   const err=A.acc*e.acc*d,tx=T.x+(T.vx||0)*1.5*A.lead+rand(-err,err),ty=T.y+(T.vy||0)*1.5*A.lead+rand(-err,err);
@@ -1584,6 +2135,7 @@ function updateHuman(t,dt){
     else want=(inp.mx||inp.my)?t.angle:t.turret;
   }
   turnTurret(t,want,dt);
+  if(!fire&&autoFireM&&aimMode!=='auto'&&t.reload<=0){for(const e of tanks){if(!e.alive||e.team===t.team)continue;const d=Math.hypot(e.x-t.x,e.y-t.y);if(d>t.range)continue;if(Math.abs(angDiff(Math.atan2(e.y-t.y,e.x-t.x),t.turret))<Math.max(.06,e.r/d)&&los(t.x,t.y,e.x,e.y)){fire=true;break;}}}
   if(fire&&t.reload<=0)shoot(t);
   const pr=prof[t.pid];pr.air=Math.min(100,pr.air+dt*2.2*(evm('airCharge')||1)*(1+.4*(campaign()?(upg.air||0):0)));
   if(inp.air){
@@ -1607,6 +2159,12 @@ function strikeTarget(t){
 function nearestHumanDist(e){let d=INF;for(const t of tanks)if(t.alive&&t.pid>=0&&t.team===e.team)d=Math.min(d,Math.hypot(t.x-e.x,t.y-e.y));return d;}
 function updateAI(e,dt){
   const ai=e.ai,A=aiParams(e),T0=e.T;
+  if(e.summonT!=null&&state==='play'){e.summonT-=dt;if(e.summonT<=0){e.summonT=14;let n=0;for(let k=0;k<2&&tanks.filter(q=>q.alive&&q.team===1).length<14;k++){const s=freeSpotNear(e.x+rand(-90,90),e.y+rand(-90,90));tanks.push(makeTank('scout','scout',1,s.x,s.y));smoke(s.x,s.y,8,biome.dust,26,10);n++;}if(n)toast('The Hive Behemoth called in '+n+' scouts','#e2553b');}}
+  if(T0.bunker){
+    ai.scan-=dt;if(ai.scan<=0||(ai.tgt&&!ai.tgt.alive)){ai.scan=.3;ai.tgt=null;let bd=e.range;for(const o of tanks){if(!o.alive||o.team===e.team)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd&&los(e.x,e.y,o.x,o.y)){bd=d;ai.tgt=o;}}}
+    if(ai.tgt&&ai.tgt.alive){const d=Math.hypot(ai.tgt.x-e.x,ai.tgt.y-e.y),want=aimAt(e,ai.tgt,d,A);turnTurret(e,want,dt);if(Math.abs(angDiff(want,e.turret))<.12&&e.reload<=0)shoot(e);}
+    return;
+  }
   ai.wob-=dt;if(ai.wob<=0){ai.wob=rand(.5,1.1);ai.err=rand(-1,1)*e.acc*A.acc;}
   ai.scan-=dt;
   if(ai.scan<=0||(ai.tgt&&!ai.tgt.alive)){
@@ -1614,7 +2172,8 @@ function updateAI(e,dt){
     for(const o of tanks){
       if(!o.alive||o.team===e.team)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);
       if(d<nd){nd=d;ai.near=o;}
-      if(!T0.lob&&d<bd&&los(e.x,e.y,o.x,o.y)){bd=d;ai.tgt=o;}
+      const dd=o.T.bunker?d*.6:d;
+      if(!T0.lob&&dd<bd&&los(e.x,e.y,o.x,o.y)){bd=dd;ai.tgt=o;}
     }
   }
   const T=ai.tgt&&ai.tgt.alive?ai.tgt:null;
@@ -1732,11 +2291,17 @@ function planeKilled(p,src){
 }
 
 /* ---------- Combat ---------- */
+function buzz(ms,pid){
+  if(!vibeOn)return;
+  try{if(navigator.vibrate&&touchMode)navigator.vibrate(ms);}catch(e){}
+  try{for(const gp of (navigator.getGamepads?navigator.getGamepads():[])){if(gp&&gp.vibrationActuator&&gp.vibrationActuator.playEffect)gp.vibrationActuator.playEffect('dual-rumble',{duration:ms,strongMagnitude:ms>60?.8:.4,weakMagnitude:.5}).catch(()=>{});}}catch(e){}
+}
 function applyDamage(t,dmg,src,hx,hy){
   if(!t.alive)return;
+  if(src&&src.pid>=0&&t.team!==src.team&&state==='play')prof[src.pid].dmg=(prof[src.pid].dmg||0)+Math.min(dmg,Math.max(0,t.hp));
   if(t.buffs.shield>0){sfx('clang');addPart({t:'ring',x:t.x,y:t.y,vx:0,vy:0,life:.25,max:.25,size:t.r+8,grow:40,color:'127,211,255'});return;}
   t.hp-=dmg;t.hitFlash=.07;
-  if(t.pid>=0){shake=Math.max(shake,6);sfx('hit',1);}else sfx('hit',.6*volAt(t.x,t.y));
+  if(t.pid>=0){shake=Math.max(shake,6);sfx('hit',1);buzz(70);}else sfx('hit',.6*volAt(t.x,t.y));
   if(t.hp<=0)kill(t,src);
 }
 function splashAt(x,y,R,dmg,team,owner,skip){
@@ -1745,16 +2310,18 @@ function splashAt(x,y,R,dmg,team,owner,skip){
 }
 function kill(t,src){
   t.alive=false;explode(t.x,t.y,t.kind==='boss'?2.6:(t.r>=22||t.pid>=0)?1.6:1);wreck(t);
+  wrecks3.push({x:t.x,y:t.y,a:t.angle,ta:t.turret-t.angle,r:t.r,box:!!t.T.box,bunker:!!t.T.bunker,born:now});if(wrecks3.length>24)wrecks3.shift();
   if(t.kind==='boss'){for(let i=0;i<4;i++)setTimeout(()=>{if(state!=='menu')explode(t.x+rand(-40,40),t.y+rand(-40,40),1.2);},150*i+100);}
   if(src&&src.pid>=0&&src.team!==t.team){prof[src.pid].kills++;prof[src.pid].air=Math.min(100,prof[src.pid].air+22);if(t.team===1)dprog('kills',1);}
   if(state!=='play')return;
   const T=t.T;
-  if(campaign()&&t.team===1){score+=T.score;floatText(t.x,t.y-24,'+'+T.score,'#f2b134');if(evm('coinDrops'))pickups.push({x:t.x+rand(-12,12),y:t.y+rand(-12,12),k:'coin',life:16,t:0});if(Math.random()<T.drop*(evm('drops')||1))dropPickup(t.x,t.y);if(t.kind==='boss')dprog('boss',1);if(t.kind==='boss'){dropPickup(t.x+30,t.y);dropPickup(t.x-30,t.y);banner('Behemoth destroyed','+'+T.score+' points');}}
+  if(campaign()&&t.team===1){score+=T.score;floatText(t.x,t.y-24,'+'+T.score,'#f2b134');if(evm('coinDrops')){const sp=besideWreck(t,1);pickups.push({x:sp.x,y:sp.y,k:'coin',life:16,t:0});}if(Math.random()<T.drop*(evm('drops')||1)){const sp=besideWreck(t,0);dropPickup(sp.x,sp.y);}if(t.kind==='boss')dprog('boss',1);if(t.kind==='boss'){const a=besideWreck(t,2);dropPickup(a.x,a.y);const b2=besideWreck(t,3);dropPickup(b2.x,b2.y);banner('Behemoth destroyed','+'+T.score+' points');}}
   if(mode==='versus'&&Math.random()<.3)dropPickup(t.x,t.y);
   if(t.pid>=0){
     if(mode==='coop'){prof[t.pid].respawn=8;toast('P'+(t.pid+1)+' down · back in 8 s','#e2553b');}
     else if(mode==='versus')toast('P'+(t.pid+1)+' destroyed',teamColor(t.team));
-  }else if(t.team===0&&campaign())toast('Wingman lost','#a9a38b');
+  }else if(t.T.bunker){banner('Base destroyed','The command bunker has fallen');sfx('boss');}
+  else if(t.team===0&&campaign())toast('Wingman lost','#a9a38b');
 }
 function damageCrate(c,r,b){
   const i=idx(c,r),x=c*TILE+TILE/2,y=r*TILE+TILE/2;
@@ -1788,6 +2355,7 @@ function impact(b,skip){if(b.splash>0){burst(b.x,b.y,b.splash);splashAt(b.x,b.y,
 function updateBullets(dt){
   for(let i=bullets.length-1;i>=0;i--){
     const b=bullets[i];let dead=false;
+    if(!b.ct){b.ct=1;if(b.owner&&b.owner.pid>=0&&state==='play')prof[b.owner.pid].shots=(prof[b.owner.pid].shots||0)+1;}
     if(b.homing){
       if(!b.tgt||!b.tgt.alive){let bd=600;b.tgt=null;for(const t of tanks){if(!t.alive||t.team===b.team)continue;const d=Math.hypot(t.x-b.x,t.y-b.y);if(d<bd){bd=d;b.tgt=t;}}}
       const a=Math.atan2(b.vy,b.vx);let na=a;
@@ -1819,6 +2387,7 @@ function updateBullets(dt){
       for(const t of tanks){
         if(!t.alive||t.team===b.team||(b.hitSet&&b.hitSet.has(t)))continue;
         if(Math.hypot(t.x-b.x,t.y-b.y)<t.r+b.r){
+          if(!b.hitC&&b.owner&&b.owner.pid>=0&&state==='play'){b.hitC=1;prof[b.owner.pid].hits=(prof[b.owner.pid].hits||0)+1;}
           sparks(b.x,b.y,6);applyDamage(t,b.dmg,b.owner,b.x,b.y);
           if(t.alive&&t.buffs.shield<=0){if(b.burn){t.burnT=3;t.burnDps=b.dmg*b.burn;t.burnSrc=b.owner;}if(b.slow)t.slowT=Math.max(t.slowT||0,b.slow);}
           if(b.chain)zap(t,b.dmg*.45,b.team,b.owner,b.chain);
@@ -1849,6 +2418,13 @@ function updateShells(dt){
     if(s.t>=s.dur){shells.splice(i,1);explode(s.tx,s.ty,.9);splashAt(s.tx,s.ty,s.R,s.dmg,s.team,s.owner,null);}
   }
 }
+/* Finds an open spot right next to a destroyed tank, so dropped power-ups are not hidden inside the wreck */
+function besideWreck(t,i){
+  const base=Math.atan2(H/2-t.y,W/2-t.x)+(i||0)*1.9,d=t.r+34;
+  for(let k=0;k<10;k++){const a=base+k*.63*(k%2?1:-1),x=t.x+Math.cos(a)*d,y=t.y+Math.sin(a)*d;
+    if(cellAt(x,y)===EMPTY&&cellAt(x+12,y)===EMPTY&&cellAt(x-12,y)===EMPTY&&cellAt(x,y+12)===EMPTY&&cellAt(x,y-12)===EMPTY&&!pickups.some(p=>Math.hypot(p.x-x,p.y-y)<30))return {x,y};}
+  return {x:t.x+Math.cos(base)*d,y:t.y+Math.sin(base)*d};
+}
 function dropPickup(x,y){
   const ks=['repair','rapid','shield','spread'];let k=ks[rint(0,ks.length-1)];
   const hs=tanks.filter(t=>t.alive&&t.pid>=0);
@@ -1862,7 +2438,7 @@ function updatePickups(dt){
       if(!t.alive||t.pid<0||Math.hypot(p.x-t.x,p.y-t.y)>t.r+16)continue;
       const P=PICK[p.k];
       if(p.k==='coin'){wallet.coins+=5;earned.coins+=5;saveWallet();floatText(t.x,t.y-30,'+5 coins','#f2b134');sfx('pickup');got=true;break;}
-      if(p.k==='repair')t.hp=Math.min(t.maxHp,t.hp+35);else t.buffs[p.k]=p.k==='shield'?6:8;
+      if(p.k==='repair')t.hp=Math.min(t.maxHp,t.hp+35);else t.buffs[p.k]=p.k==='shield'?9:11;
       floatText(t.x,t.y-30,(mode==='solo'?'':'P'+(t.pid+1)+' ')+P.name,P.c);sfx('pickup');got=true;break;
     }
     if(got||p.life<=0)pickups.splice(i,1);
@@ -1891,8 +2467,10 @@ function freeSpotNear(x,y){
 }
 function pickType(){
   const f=evm('force');if(f){let r=Math.random();for(const k in f){if(r<f[k])return k;r-=f[k];}}
-  const r=Math.random(),hv=wave<3?0:Math.min(.22,(wave-2)*.06),mo=wave<4?0:Math.min(.16,(wave-3)*.05),ro=wave<6?0:Math.min(.16,(wave-5)*.05);
-  if(r<hv)return 'heavy';if(r<hv+mo)return 'mortar';if(r<hv+mo+ro)return 'rocket';
+  /* [type, first wave, chance added per wave, highest chance] */
+  const MIX=[['heavy',3,.06,.18],['mortar',4,.05,.12],['rocket',6,.05,.12],['pyro',3,.03,.07],['cryo',4,.03,.07],['hunter',5,.03,.07],['sniper',5,.02,.06],['medic',6,.02,.05],['tesla',7,.02,.06],['juggernaut',8,.015,.04]];
+  let r=Math.random();
+  for(const [k,from,step,max] of MIX){if(wave<from)continue;const c=Math.min(max,(wave-from+1)*step);if(r<c){if(k==='juggernaut'&&tanks.some(t=>t.alive&&t.kind==='juggernaut'))break;return k;}r-=c;}
   return Math.random()<.45?'scout':'brawler';
 }
 function updateSpawns(dt){
@@ -1906,12 +2484,13 @@ function updateSpawns(dt){
       let p=opts[rint(0,opts.length-1)],type=pickType();
       if(bossDue){type='boss';bossDue=false;}
       pending.push({x:p.x,y:p.y,t:type==='boss'?2.2:1.1,max:type==='boss'?2.2:1.1,type});toSpawn--;spawnT=rand(1,1.8);
-      if(type==='boss'){banner('Behemoth incoming','Boss tank · twin cannons · crushes cover');sfx('boss');}
+      if(type==='boss'){const v=Math.round(wave/5-1)%3;banner(['Behemoth incoming','Inferno Behemoth incoming','Hive Behemoth incoming'][v],['Boss tank · twin cannons · crushes cover','Boss tank · fire shells set you burning · keep moving','Boss tank · keeps calling in scout tanks · kill it fast'][v]);sfx('boss');}
+      else if(type==='juggernaut')toast('Juggernaut incoming: twin cannons, crushes cover','#e2553b');
     }else spawnT=.5;
   }
   for(let i=pending.length-1;i>=0;i--){
     const p=pending[i];p.t-=dt;
-    if(p.t<=0){const e=makeTank(p.type,p.type,1,p.x,p.y);if(p.type==='boss'){e.hp*=1+(wave/5-1)*.5+(humanPids().length-1)*.4+squad*.15;e.maxHp=e.hp;}const s=squadT[0];if(s)e.angle=e.turret=Math.atan2(s.y-p.y,s.x-p.x);tanks.push(e);smoke(p.x,p.y,10,biome.dust,90,14);pending.splice(i,1);}
+    if(p.t<=0){const e=makeTank(p.type,p.type,1,p.x,p.y);if(p.type==='boss'){e.hp*=1+(wave/5-1)*.5+(humanPids().length-1)*.4+squad*.15;e.maxHp=e.hp;const v=Math.round(wave/5-1)%3;e.variant=v;if(v===1)e.cannon=Object.assign({},CDEF,{n:'Inferno',pellets:5,spread:.3,burn:.35,col:'255,120,40',bar:'#5a2a14'});if(v===2)e.summonT=8;}const s=squadT[0];if(s)e.angle=e.turret=Math.atan2(s.y-p.y,s.x-p.x);tanks.push(e);smoke(p.x,p.y,10,biome.dust,90,14);pending.splice(i,1);}
   }
 }
 let bossDue=false;
@@ -1931,21 +2510,35 @@ function updateRaids(dt){
 /* ---------- Game flow ---------- */
 function spawnTeam(team,humans,wing){
   let i=0;const out=[];
-  for(const pid of humans){const s=teamSlot(team,i++);out.push(makeTank(cls[pid],pid===0?'p1':(mode==='versus'?'p2v':'p2c'),team,s.x,s.y,pid));}
+  for(const pid of humans){const s=teamSlot(team,i++);out.push(makeTank(cls[pid],palFor(pid),team,s.x,s.y,pid));}
   for(let k=0;k<wing;k++){const s=teamSlot(team,i++);out.push(makeTank('ally',team===0?'allyG':'allyB',team,s.x,s.y));}
   return out;
 }
 function resetWorld(){
   const bo=evm('biome');biome=bo!=null?BIOMES[bo]:BIOMES[((mode==='versus'?round:wave)-1)%BIOMES.length];genMap();buildGround();
-  bullets=[];pickups=[];pending=[];parts=[];planes=[];bombs=[];shells=[];chain=[];airQueue.length=0;fieldT=0;
+  bullets=[];pickups=[];pending=[];parts=[];planes=[];bombs=[];shells=[];chain=[];wrecks3=[];airQueue.length=0;fieldT=0;
 }
 function startWave(n){
   wave=n;
+  /* Save the run at the start of each wave, so closing the tab does not lose it */
+  if(campaign()&&n>1)store.set('sf_run',{wave:n,score,upg,mode,objective,diffKey,squad,cls:cls.slice(),bunkerHp,kills:[prof[0].kills,prof[1].kills],t:Date.now()});
   const prevHp={};for(const t of tanks)if(t.alive&&t.pid>=0)prevHp[t.pid]=t.hp;
   resetWorld();
   tanks=spawnTeam(0,humanPids(),squad+(upg.wing||0)+supBonus.wing+(evm('wing')||0));
   for(const t of tanks){if(t.pid>=0){if(n>1&&prevHp[t.pid]>0)t.hp=Math.min(t.maxHp,prevHp[t.pid]+healNext);prof[t.pid].respawn=0;}}
   healNext=0;
+  bunker=null;zone=null;baseT=0;zoneHintT=0;
+  if(campaign()&&objective==='defend'){
+    const sp=freeSpotNear(W/2,H/2-170),b=makeTankBase('bunker','bunker',0,sp.x,sp.y,-1);
+    b.maxHp=1400+140*(n-1);b.hp=bunkerHp==null?b.maxHp:Math.min(b.maxHp,bunkerHp+b.maxHp*.3);b.bx=sp.x;b.by=sp.y;b.angle=0;
+    tanks.push(b);bunker=b;
+  }
+  if(campaign()&&objective==='capture'){
+    let best=null;
+    for(let k=0;k<80;k++){const x=rand(TILE*4,W-TILE*4),y=rand(TILE*4,H-TILE*4);if(Math.hypot(x-W/2,y-H/2)<420)continue;const f=freeSpotNear(x,y),ok=[[0,0],[70,0],[-70,0],[0,70],[0,-70]].every(([ox,oy])=>cellAt(f.x+ox,f.y+oy)===EMPTY);if(ok){best=f;break;}}
+    if(!best)best=freeSpotNear(W/2+500,H/2);
+    zone={x:best.x,y:best.y,r:120,prog:0,done:false,who:-1};
+  }
   const extra=humanPids().length-1+squad+(upg.wing||0);
   const cm=evm('count')||1;toSpawn=Math.min(48,Math.round((2+n*2+extra)*cm));maxAlive=Math.min(cm>1?11:9,Math.round((2+Math.ceil(n/2)+Math.floor(extra/2))*(cm>1?1.4:1)));
   bossDue=n%(evm('bossEvery')||5)===0;
@@ -1978,16 +2571,27 @@ function checkProgress(dt){
     if(pr.respawn>0&&!humanTank(pid)){
       pr.respawn-=dt;
       const mate=humanTank(1-pid);
-      if(pr.respawn<=0&&mate&&phase==='fight'){const s=freeSpotNear(mate.x,mate.y);const t=makeTank(cls[pid],pid===0?'p1':'p2c',0,s.x,s.y,pid);t.buffs.shield=2;tanks.push(t);smoke(s.x,s.y,10,biome.dust,80,12);toast('P'+(pid+1)+' back in action','#8fc25a');}
+      if(pr.respawn<=0&&mate&&phase==='fight'){const s=freeSpotNear(mate.x,mate.y);const t=makeTank(cls[pid],palFor(pid),0,s.x,s.y,pid);t.buffs.shield=2;tanks.push(t);smoke(s.x,s.y,10,biome.dust,80,12);toast('P'+(pid+1)+' back in action','#8fc25a');}
     }
   }
   const anyHuman=hs.some(pid=>humanTank(pid));
   if(!anyHuman){deathT-=dt;if(deathT<=0)gameOver();return;}
   deathT=1.8;
-  if(phase==='fight'&&toSpawn===0&&!pending.length&&!tanks.some(t=>t.alive&&t.team===1)){
+  if(bunker&&!bunker.alive){baseT+=dt;if(baseT>2.4)gameOver();return;}
+  if(bunker){if(bunker.lastHp!=null&&bunker.hp<bunker.lastHp-1&&now-(bunker.warnT||-99)>7){bunker.warnT=now;const pc=Math.round(bunker.hp/bunker.maxHp*100);toast('Base under attack! '+pc+'% left',pc<35?'#e2553b':'#f2b134');}bunker.lastHp=bunker.hp;}
+  if(zone&&phase==='fight'&&!zone.done){
+    let a=0,b=0;for(const t of tanks){if(!t.alive||t.T.bunker)continue;if(Math.hypot(t.x-zone.x,t.y-zone.y)<zone.r+t.r*.5){if(t.team===0)a++;else b++;}}
+    zone.who=a&&!b?0:b&&!a?1:a&&b?2:-1;
+    if(zone.who===0)zone.prog=Math.min(1,zone.prog+dt/(10+wave*.3));else if(zone.who===1)zone.prog=Math.max(0,zone.prog-dt/18);
+    if(zone.prog>=1){zone.done=true;toSpawn=0;pending.length=0;const left=tanks.filter(t=>t.alive&&t.team===1).length;banner('Zone captured',left?'Reinforcements cut off. Destroy the '+left+' tank'+(left>1?'s':'')+' left':'The area is secure');sfx('clear');}
+    else if(toSpawn===0&&!pending.length&&!tanks.some(t=>t.alive&&t.team===1)){zoneHintT-=dt;if(zoneHintT<=0){zoneHintT=6;toast('Drive into the zone to finish the wave','#f2b134');}}
+  }
+  if(phase==='fight'&&toSpawn===0&&!pending.length&&!tanks.some(t=>t.alive&&t.team===1)&&(!zone||zone.done)){
     phase='clear';phaseT=2.6;const bonus=250*wave;score+=bonus;
     for(const t of tanks)if(t.alive&&t.pid>=0)t.hp=Math.min(t.maxHp,t.hp+30);
     const rw=reward(wave%(evm('bossEvery')||5)===0);dprog('wave',wave,true);if(evm('fireworks'))fireworks();
+    if(bunker&&bunker.alive){bunker.hp=Math.min(bunker.maxHp,bunker.hp+bunker.maxHp*.15);bunkerHp=bunker.hp;}
+    if(wave%10===0){const mg=Math.round(wave*SETTINGS.reward.milestonePerWave);wallet.gems+=mg;earned.gems+=mg;saveWallet();setTimeout(()=>toast('Wave '+wave+' milestone: +'+mg+' gems','#7fd3ff'),1200);}
     banner('Wave '+wave+' cleared','+'+bonus+' points · '+rw);sfx('clear');
   }
   if(phase==='clear'){phaseT-=dt;if(phaseT<=0)openUpgrade();}
@@ -2023,27 +2627,55 @@ function toast(msg,color){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},2200);
 }
 function showOnly(id){for(const s of ['menu','pauseScr','overScr','upgScr','shopScr','payScr'])$(s).hidden=s!==id;}
-function newGame(){
-  earned={coins:0,gems:0};const usedSup=useSupplies();
-  ensureAudio();score=0;tanks=[];vsScore[0]=vsScore[1]=0;deathT=1.8;upg={};healNext=0;
-  for(const p of prof){p.kills=0;p.air=50;p.respawn=0;}
+let runT0=0;
+/* First-battle tutorial: 4 quick steps that move on when you do them */
+let ctlShow=store.get('sf_ctl','');
+function syncCtl(){const d=ctlShow||(touchMode?'touch':(navigator.getGamepads&&[...navigator.getGamepads()].some(Boolean))?'pad':'kb');document.querySelectorAll('[data-ctl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ctl===d)));document.querySelectorAll('[data-dev]').forEach(el=>el.hidden=d!=='all'&&el.dataset.dev!==d);}
+let tut=null;
+function tutText(i){
+  const pad=!!(navigator.getGamepads&&[...navigator.getGamepads()].some(Boolean)),tch=touchMode;
+  return [
+    tch?(steer==='tilt'?'Tilt your device to drive':'Put your left thumb anywhere on the left side and slide it to drive'):pad?'Push the left stick to drive':'Drive with W A S D (or the arrow keys)',
+    aimMode==='auto'?'Your turret aims and fires by itself. Drive towards the red enemies':tch?'Slide your right thumb to aim. The cannon fires while you hold it':pad?'Aim with the right stick and fire with RT':'Aim with the mouse and click (or press Space) to fire',
+    tch?'When the AIR ring is full, tap AIR to call a bomber':pad?'When AIR reaches 100%, press LB for a bomber':'When AIR reaches 100%, press R or right-click for a bomber',
+    'Destroy every enemy to clear the wave. Drive over crates for repairs and power-ups'][i];
+}
+function tutStart(){if(store.get('sf_tut',0)||mode==='versus'){tut=null;return;}const h=humanTank(0);tut={i:0,t:0,x:h?h.x:0,y:h?h.y:0,s0:0};tutShow();}
+function tutShow(){if(!tut){$('coach').hidden=true;return;}$('coachTxt').textContent=tutText(tut.i);$('coach').hidden=false;}
+function tutEnd(){tut=null;store.set('sf_tut',1);$('coach').hidden=true;}
+function tutTick(dt){
+  if(!tut)return;const h=humanTank(0);if(!h)return;tut.t+=dt;
+  const next=()=>{tut.i++;tut.t=0;tut.s0=prof[0].shots||0;if(tut.i>3)tutEnd();else{tutShow();sfx('pickup',.5);}};
+  if(tut.i===0&&(Math.hypot(h.x-tut.x,h.y-tut.y)>140||tut.t>12))next();
+  else if(tut.i===1&&((prof[0].shots||0)-tut.s0>=3||tut.t>12))next();
+  else if(tut.i===2&&tut.t>(prof[0].air>=100?9:6))next();
+  else if(tut.i===3&&tut.t>7)next();
+}
+function newGame(cont){
+  earned={coins:0,gems:0};const usedSup=cont?[]:useSupplies();
+  bunkerHp=cont?cont.bunkerHp:null;bunker=null;zone=null;runT0=now;
+  ensureAudio();score=cont?cont.score:0;tanks=[];vsScore[0]=vsScore[1]=0;deathT=1.8;upg=cont?Object.assign({},cont.upg):{};healNext=0;
+  for(const p of prof){p.kills=0;p.air=50;p.respawn=0;p.shots=0;p.hits=0;p.dmg=0;}
+  if(cont)for(const i of [0,1])if(cont.kills)prof[i].kills=cont.kills[i]||0;
   state='play';showOnly(null);$('hud').hidden=false;hudCache={};
   $('pb1').hidden=mode==='solo';
-  const cn=c=>c[0].toUpperCase()+c.slice(1);
+  const cn=c=>TNAME[c]||(c[0].toUpperCase()+c.slice(1));
   $('pn0').textContent=mode==='solo'?cn(cls[0]):'P1 · '+cn(cls[0]);$('pn0').style.color=mode==='solo'?'':'#f2b134';
   $('pn1').textContent='P2 · '+cn(cls[1]);$('pn1').style.color=mode==='versus'?'#5fa8e0':'#c9bd86';
-  if(mode==='versus')startRound(1);else startWave(1);
+  if(mode==='versus')startRound(1);else startWave(cont?cont.wave:1);
   afterSupplies(usedSup);
+  tutStart();
+  if(touchMode&&innerHeight>innerWidth&&Math.min(innerWidth,innerHeight)<600)setTimeout(()=>{if(state==='play')toast('Tip: turn your phone sideways for a wider view','#a9a38b');},2500);
 }
 function initMenu(){
   state='menu';wave=1;ensureDay();biome=evm('biome')!=null?BIOMES[evm('biome')]:BIOMES[rint(0,BIOMES.length-1)];genMap();buildGround();
-  tanks=[];bullets=[];parts=[];pickups=[];pending=[];planes=[];bombs=[];shells=[];chain=[];
+  tanks=[];bullets=[];parts=[];pickups=[];pending=[];planes=[];bombs=[];shells=[];chain=[];wrecks3=[];
   for(let i=0;i<3;i++){const s=teamSlot(0,i);tanks.push(makeTank('ally','allyG',0,s.x,s.y));}
   const sp=SPAWNS.slice().sort(()=>Math.random()-.5);
   ['scout','brawler','heavy'].forEach((k,i)=>{const [c,r]=sp[i];tanks.push(makeTank(k,k,1,c*TILE+TILE/2,r*TILE+TILE/2));});
   cam.x=W/2;cam.y=H/2;fieldT=0;menuT=4;airT=6;
   showOnly('menu');$('hud').hidden=true;$('banner').hidden=true;$('toast').hidden=true;$('buffs1').innerHTML='';$('buffs2').innerHTML='';
-  $('bestTxt').textContent=best.toLocaleString();
+  $('bestTxt').textContent=best.toLocaleString();showCont();$('btnQuit').textContent='Main menu';
 }
 function updateMenuSpawns(dt){
   tanks=tanks.filter(t=>t.alive);
@@ -2059,15 +2691,15 @@ function updateMenuSpawns(dt){
   if(airT<=0){airT=rand(9,14);const team=rint(0,1),foes=tanks.filter(t=>t.team!==team);if(foes.length){const f=foes[rint(0,foes.length-1)];callStrike(team,f.x,f.y,null);}}
 }
 function pause(){
-  if(state!=='play')return;state='paused';
+  if(state!=='play')return;state='paused';$('coach').hidden=true;
   $('pauseInfo').textContent=mode==='versus'?('Round '+round+' · Green '+vsScore[0]+' – '+vsScore[1]+' Blue'):('Wave '+wave+' · Score '+score.toLocaleString());
   const list=UPG.filter(u=>upg[u.id]).map(u=>u.name+(upg[u.id]>1?' ×'+upg[u.id]:''));
   $('pauseUpg').textContent=campaign()&&list.length?'Upgrades: '+list.join(', '):'';
   showOnly('pauseScr');$('btnResume').focus();
 }
-function resume(){if(state!=='paused')return;state='play';showOnly(null);mouse.down=false;}
+function resume(){if(state!=='paused')return;state='play';showOnly(null);mouse.down=false;if(tut)tutShow();}
 function gameOver(){
-  state='over';$('hud').hidden=true;$('toast').hidden=true;$('buffs1').innerHTML='';$('buffs2').innerHTML='';
+  state='over';$('coach').hidden=true;if(tut)tutEnd();$('hud').hidden=true;$('toast').hidden=true;$('buffs1').innerHTML='';$('buffs2').innerHTML='';
   const set=(i,l,v)=>{$('oL'+i).textContent=l;$('oV'+i).textContent=v;};
   if(mode==='versus'){
     const w=vsScore[0]>vsScore[1]?0:1;
@@ -2081,6 +2713,10 @@ function gameOver(){
     set(3,mode==='coop'?'Kills P1 / P2':'Your kills',mode==='coop'?prof[0].kills+' / '+prof[1].kills:prof[0].kills);
     set(4,'Best score',best.toLocaleString());$('newBest').hidden=!nb;
   }
+  const pr0=prof[0],acc=pr0.shots?Math.round((pr0.hits||0)/pr0.shots*100):0,mins=Math.floor((now-runT0)/60),secs=Math.floor(now-runT0)%60;
+  const cell=(l,v)=>'<div><span class="lbl">'+l+'</span><span class="num">'+v+'</span></div>';
+  $('oMore').innerHTML=mode==='versus'?'':cell('Damage dealt',fmt(Math.round(pr0.dmg||0)))+cell('Accuracy',acc+'%')+cell('Shots fired',fmt(pr0.shots||0))+cell('Time',mins+':'+String(secs).padStart(2,'0'))+(objective!=='survival'&&campaign()?cell('Mission',objective==='defend'?'Base Defense':'Capture Zone'):'');
+  try{localStorage.removeItem('sf_run');}catch(e){}
   $('oEarned').innerHTML='Earned this battle: <i class="coin"></i>'+fmt(earned.coins)+' coins &nbsp; <i class="gem"></i>'+fmt(earned.gems)+(earned.gems===1?' gem':' gems');
   showOnly('overScr');
 }
@@ -2111,7 +2747,7 @@ function updateHud(){
   }else{
     setText('modeTxt','WAVE '+wave);
     const left=toSpawn+pending.length+tanks.filter(t=>t.alive&&t.team===1).length;
-    setText('subTxt',left+(left===1?' hostile':' hostiles'));
+    setText('subTxt',left+(left===1?' hostile':' hostiles')+(zone?' · zone '+Math.round(zone.prog*100)+'%':'')+(bunker?' · base '+Math.max(0,Math.round(bunker.hp/bunker.maxHp*100))+'%':''));
     setText('scoreTxt',score.toLocaleString());
   }
 }
@@ -2150,6 +2786,7 @@ function update(dt){
   pollPads();
   if(state==='paused'||state==='upgrade')return;
   updateParts(dt);shake=Math.max(0,shake-dt*30);
+  if(state==='play'&&tut)tutTick(dt);
   if(state==='over')return;
   fieldT-=dt;if(fieldT<=0){fieldT=.35;updateFields();}
   if(state==='menu'){
@@ -2176,7 +2813,10 @@ function drawTank(t){
   ctx.save();ctx.rotate(t.angle);ctx.fillStyle='rgba(0,0,0,.32)';rr(ctx,-r*1.05+5,-r*.9+6,r*2.1,r*1.8,r*.3);ctx.fill();ctx.restore();
   ctx.rotate(t.angle);
   const L=r*2.1,Wd=r*1.8,tw=Wd*.3;
-  for(const s of [-1,1]){
+  if(T.bunker){ctx.fillStyle=flash?'#fff6e0':'#8c8a7e';rr(ctx,-r*1.25,-r*1.25,r*2.5,r*2.5,6);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#b5a678';for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){rr(ctx,sx*r*1.05-r*.22,sy*r*1.05-r*.22,r*.44,r*.44,4);ctx.fill();}
+    ctx.strokeStyle='#5f5d52';ctx.lineWidth=1.2;ctx.strokeRect(-r*.9,-r*.9,r*1.8,r*1.8);}
+  else for(const s of [-1,1]){
     const y0=s<0?-Wd/2:Wd/2-tw;
     ctx.fillStyle='#1d1e1a';rr(ctx,-L/2,y0,L,tw,3);ctx.fill();
     ctx.strokeStyle='#55544b';ctx.lineWidth=1.6;ctx.beginPath();
@@ -2186,11 +2826,13 @@ function drawTank(t){
     ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.2;rr(ctx,-L/2,y0,L,tw,3);ctx.stroke();
   }
   let hullFill=t.color;
+  if(!T.bunker){
   if(hiQ()&&!flash){const g=ctx.createLinearGradient(0,-Wd*.34,0,Wd*.34);g.addColorStop(0,t.light);g.addColorStop(.45,t.color);g.addColorStop(1,t.dark);hullFill=g;}
   ctx.fillStyle=flash?'#fff6e0':hullFill;rr(ctx,-L*.44,-Wd*.34,L*.88,Wd*.68,r*.18);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.4;ctx.stroke();
   ctx.fillStyle=flash?'#ffffff':t.dark;ctx.fillRect(L*.27,-Wd*.3,L*.1,Wd*.6);
   ctx.strokeStyle=t.dark;ctx.lineWidth=1.2;ctx.beginPath();for(let k=0;k<3;k++){const x=-L*.38+k*4;ctx.moveTo(x,-Wd*.18);ctx.lineTo(x,Wd*.18);}ctx.stroke();
+  }
   ctx.rotate(t.turret-t.angle);
   const CN=t.cannon,bl=r*T.barrel*(CN?CN.len:1),bw=r*(T.thick||.24)*(CN?CN.thick:1),rec=t.recoil;
   const lats=T.twin?[-r*.32,r*.32]:[0];
@@ -2210,6 +2852,13 @@ function drawTank(t){
   ctx.fillStyle=t.dark;ctx.beginPath();ctx.arc(-r*.18,r*.14,r*.19,0,TAU);ctx.fill();
   ctx.fillStyle=t.mark;ctx.beginPath();ctx.arc(-r*.18,-r*.24,r*.12,0,TAU);ctx.fill();
   ctx.strokeStyle='rgba(20,20,18,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-r*.4,r*.3);ctx.lineTo(-r*1.1,r*.55);ctx.stroke();
+  const dc=T.deco;
+  if(dc==='cross'){ctx.fillStyle='#f4f1e8';ctx.beginPath();ctx.arc(r*.05,0,r*.3,0,TAU);ctx.fill();ctx.fillStyle='#d23a2f';ctx.fillRect(r*.05-r*.2,-r*.07,r*.4,r*.14);ctx.fillRect(r*.05-r*.07,-r*.2,r*.14,r*.4);}
+  else if(dc==='coil'){ctx.fillStyle='rgba(170,200,255,'+(.6+.4*Math.sin(now*14))+')';ctx.beginPath();ctx.arc(r*.05,0,r*.22,0,TAU);ctx.fill();ctx.strokeStyle='#bfe0ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(r*.05,0,r*.36,0,TAU);ctx.stroke();}
+  else if(dc==='tanks'){ctx.fillStyle='#c0662a';for(const yy of [-.3,.3]){rr(ctx,-r*.95,r*yy-r*.13,r*.5,r*.26,r*.1);ctx.fill();}}
+  else if(dc==='scope'){ctx.fillStyle='#1a1a17';ctx.fillRect(r*.1,-r*.42,r*.55,r*.16);ctx.fillStyle='#8fd3ff';ctx.fillRect(r*.6,-r*.42,r*.07,r*.16);}
+  else if(dc==='dish'){ctx.strokeStyle='#bfe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-r*.1,0,r*.28,-1.2,1.2);ctx.stroke();}
+  else if(dc==='fins'){ctx.fillStyle=t.dark;for(const yy of [-1,1]){ctx.beginPath();ctx.moveTo(-r*.3,yy*r*.5);ctx.lineTo(-r*.75,yy*r*.8);ctx.lineTo(-r*.6,yy*r*.45);ctx.closePath();ctx.fill();}}
   ctx.restore();
 }
 function drawPlane(p){
@@ -2306,6 +2955,11 @@ function render2DWorld(){
     ctx.fillStyle='#1a1a16';ctx.beginPath();ctx.ellipse(b.x,b.y,4+k*5,2.6+k*3,0,0,TAU);ctx.fill();}
   for(const s2 of shells){const k=s2.t/s2.dur,c=teamColor(s2.team);ctx.strokeStyle=c;ctx.globalAlpha=.4+.4*k;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(s2.tx,s2.ty,s2.R,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.08+.12*k;ctx.fillStyle=c;ctx.beginPath();ctx.arc(s2.tx,s2.ty,s2.R*k,0,TAU);ctx.fill();ctx.globalAlpha=1;}
   for(const p of pending){const k=1-p.t/p.max,a=.4+.5*Math.abs(Math.sin(p.t*10)),R=p.type==='boss'?60:34;ctx.strokeStyle='rgba(226,85,59,'+a+')';ctx.lineWidth=p.type==='boss'?4:2.5;ctx.beginPath();ctx.arc(p.x,p.y,R-k*12,0,TAU);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x-14,p.y);ctx.lineTo(p.x+14,p.y);ctx.moveTo(p.x,p.y-14);ctx.lineTo(p.x,p.y+14);ctx.stroke();}
+  if(zone){const c=zone.done?'143,194,90':zone.who===1?'226,85,59':zone.who===2?'242,177,52':'242,177,52';
+    ctx.fillStyle='rgba('+c+',.10)';ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r,0,TAU);ctx.fill();
+    ctx.setLineDash([12,10]);ctx.lineDashOffset=-now*20;ctx.strokeStyle='rgba('+c+',.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(143,194,90,.95)';ctx.lineWidth=7;ctx.beginPath();ctx.arc(zone.x,zone.y,zone.r-8,-Math.PI/2,-Math.PI/2+TAU*zone.prog);ctx.stroke();
+    ctx.fillStyle='#f4efe1';ctx.font='700 14px system-ui';ctx.textAlign='center';ctx.fillText(zone.done?'CAPTURED':'CAPTURE '+Math.round(zone.prog*100)+'%',zone.x,zone.y-zone.r-12);}
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const p of pickups){
     if(p.life<3&&Math.floor(p.t*8)%2)continue;
@@ -2827,18 +3481,62 @@ function upTex(t,src){gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_P
 let DL=[],TL=[];
 function E(mesh,M,col,o){DL.push({mesh,M,col,emit:o&&o.emit||0,alpha:1,cast:!(o&&o.nocast),vcol:!!(o&&o.vcol)});}
 function T(mesh,M,col,alpha,o){TL.push({mesh,M,col,alpha,emit:o&&o.emit!=null?o.emit:1,add:!!(o&&o.add)});}
+/* Power-ups in 3D: a badge tilted towards the camera with the same symbol as in 2D (+, R, S, 3, coin) */
+const GLYPH={
+  '+':[[0,2,5,1],[2,0,1,5]],
+  '3':[[0,0,5,1],[4,0,1,5],[1,2,4,1],[0,4,5,1]],
+  'S':[[0,0,5,1],[0,0,1,3],[0,2,5,1],[4,2,1,3],[0,4,5,1]],
+  'R':[[0,0,4,1],[0,0,1,5],[4,1,1,1],[0,2,4,1],[3,3,1,1],[4,4,1,1]],
+  '¢':[[1,0,4,1],[0,1,1,3],[1,4,4,1],[2,-1,1,7]]
+};
+const TILT=(()=>{const a=Math.PI/2-PITCH,c=Math.cos(a),s=Math.sin(a),o=new Float32Array(16);o[0]=1;o[5]=c;o[6]=s;o[9]=-s;o[10]=c;o[15]=1;return o;})();
+function pickup3D(p){
+  if(p.life<3&&Math.floor(p.t*8)%2)return;
+  const P=PICK[p.k],c=rgb(P.c),by=20+Math.sin(p.t*4)*3,wob=Math.sin(p.t*1.6)*.25;
+  const base=mMul(trs(p.x,by,p.y,wob,1,1,1),TILT);
+  E(G.cyl,mMul(base,trs(0,-1.2,0,0,16.5,2.4,16.5)),c,{emit:.75});
+  E(G.cyl,mMul(base,trs(0,.4,0,0,13.5,2.6,13.5)),[.07,.08,.06],{emit:.15});
+  const u=3.6,gl=GLYPH[P.g]||GLYPH['+'];
+  for(const [gx,gy,w,h] of gl)E(G.box,mMul(base,trs((gx+w/2-2.5)*u,2.4,(gy+h/2-2.5)*u,0,w*u-.4,1.6,h*u-.4)),c,{emit:.95,nocast:true});
+  T(G.ring,trs(p.x,1.4,p.y,0,20,1,20),c,.35+.2*Math.sin(p.t*6));
+  if(gfx!=='perf')addPt(p.x,by,p.y,c,.22+.08*Math.sin(p.t*6),46,true);
+}
+/* Burnt-out wrecks: destroyed tanks stay on the battlefield in 3D, smoking, then sink away */
+let wrecks3=[];
+function wreck3D(w){
+  const age=now-w.born;if(age>45)return;
+  const sink=age>38?(age-38)*1.6:0,r=w.r,L=r*2.1,Wd=r*1.8,th=r*.5,dk=[.11,.1,.09],dk2=[.17,.15,.13];
+  const base=trs(w.x,-sink,w.y,-w.a,1,1,1);
+  if(w.bunker){E(G.box,mMul(base,trs(0,r*.35,0,.3,r*2.2,r*.7,r*2.1)),dk2);E(G.box,mMul(base,trs(r*.4,r*.85,-r*.3,.9,r*.9,r*.4,r*.8)),dk);}
+  else{
+    E(G.box,mMul(base,trs(0,th/2,-Wd/2+Wd*.15,0,L,th,Wd*.3)),dk);
+    E(G.box,mMul(base,trs(0,th/2,Wd/2-Wd*.15,0,L*.92,th*.8,Wd*.3)),dk);
+    E(G.box,mMul(base,trs(0,th+r*.2,0,0,L*.84,r*.4,Wd*.64,.06)),dk2);
+    const tb=mMul(base,trs(-r*.15,th+r*.45,r*.12,w.ta+w.a+.5,1,1,1,-.12));
+    E(w.box?G.box:G.cyl,mMul(tb,w.box?trs(0,r*.2,0,0,r*.95,r*.4,r*.85):trs(0,r*.2,0,0,r*.5,r*.4,r*.5)),dk);
+    E(G.cyl,mMul(tb,trs(r*.9,r*.15,0,0,r*.1,r*1.3,r*.1,-Math.PI/2+.25)),dk);
+  }
+  if(age<30&&gfx!=='perf'&&Math.random()<.35){const k=1-age/30;addPt(w.x+rand(-r*.4,r*.4),th+r*.6+rand(0,r)+age%3*4,w.y+rand(-r*.4,r*.4),[.22,.2,.18],.35*k,26+rand(0,20),false);if(age<6&&Math.random()<.5)addPt(w.x+rand(-r*.3,r*.3),th+r*.7,w.y+rand(-r*.3,r*.3),[1,.55,.2],.7,14,true);}
+}
 function tank3D(t){
   const r=t.r,TT=t.T,L=r*2.1,Wd=r*1.8,tw=Wd*.3,th=r*.52,fl=t.hitFlash>0;
   const base=trs(t.x,0,t.y,-t.angle,1,1,1);
   const tc=fl?[1,1,1]:null,o=fl?{emit:.9}:null;
-  for(const s of [-1,1]){
+  if(!TT.bunker)for(const s of [-1,1]){
     E(G.box,mMul(base,trs(0,th/2,s*(Wd/2-tw/2),0,L,th,tw)),tc||rgb('#23241f'),o);
     if(gfx!=='perf')for(let k=0;k<4;k++)E(G.cyl,mMul(base,trs(-L*.36+k*L*.24,th*.45,s*(Wd/2+.3),Math.PI/2,th*.38,1.2,th*.38,Math.PI/2)),rgb('#3a3a33'),{nocast:true});
   }
-  const hy=th*.55,hh=r*.46;
+  const hy=TT.bunker?0:th*.55,hh=TT.bunker?r*.95:r*.46;
+  if(TT.bunker){
+    E(G.box,mMul(base,trs(0,hh/2,0,0,r*2.4,hh,r*2.4)),tc||[.55,.54,.49],o);
+    E(G.box,mMul(base,trs(0,hh+.8,0,0,r*2.6,1.6,r*2.6)),tc||[.42,.41,.37],o);
+    for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]])E(G.box,mMul(base,trs(sx*r*1.05,hh+3.5,sz*r*1.05,0,r*.45,5,r*.45)),[.66,.6,.43],{nocast:true});
+    E(G.box,mMul(base,trs(0,hh*.55,r*1.21,0,r*1.2,r*.2,.6)),[.1,.1,.09],{nocast:true});
+  }else{
   E(G.box,mMul(base,trs(0,hy+hh/2,0,0,L*.86,hh,Wd*.66)),tc||rgb(t.color),o);
   E(G.box,mMul(base,trs(L*.38,hy+hh*.4,0,0,L*.12,hh*.8,Wd*.6)),tc||rgb(t.dark),o);
   E(G.box,mMul(base,trs(-L*.38,hy+hh+.6,0,0,L*.1,1.2,Wd*.4)),rgb(t.dark),{nocast:true});
+  }
   const top=hy+hh,tb=mMul(base,trs(0,top,0,-(t.turret-t.angle),1,1,1)),ty=r*.2;
   if(TT.box)E(G.box,mMul(tb,trs(0,ty,0,0,r*1.15,r*.4,r*1.1)),tc||rgb(t.light),o);
   else E(G.cyl,mMul(tb,trs(0,ty,0,0,r*.6,r*.4,r*.6)),tc||rgb(t.light),o);
@@ -2853,6 +3551,13 @@ function tank3D(t){
     if(CN)E(G.cyl,mMul(tb,trs(r*.2+bl-rec+.6,ty,lz,0,bw*.35,1,bw*.35,-Math.PI/2)),rgb(CN.col),{emit:1,nocast:true});
     if(t.kind==='lancer')E(G.box,mMul(tb,trs(r*.2-rec+bl*.55,ty+bw*.5,lz,0,bl*.7,1,1.2)),[.55,.8,1],{emit:1,nocast:true});
   }
+  const dc=TT.deco,dy=ty+r*.2;
+  if(dc==='cross'){E(G.box,mMul(tb,trs(0,dy+.4,0,0,r*.62,.8,r*.62)),[.95,.94,.9],{nocast:true});E(G.box,mMul(tb,trs(0,dy+1,0,0,r*.46,.6,r*.15)),[.85,.15,.12],{emit:.4,nocast:true});E(G.box,mMul(tb,trs(0,dy+1,0,0,r*.15,.6,r*.46)),[.85,.15,.12],{emit:.4,nocast:true});}
+  else if(dc==='coil'){E(G.cyl,mMul(tb,trs(0,dy+r*.25,0,0,r*.16,r*.5,r*.16)),[.6,.7,1],{emit:.6+.4*Math.sin(now*14),nocast:true});E(G.cyl,mMul(tb,trs(0,dy+r*.55,0,0,r*.3,r*.08,r*.3)),[.75,.85,1],{emit:.8,nocast:true});}
+  else if(dc==='tanks'){for(const zz of [-.3,.3])E(G.cyl,mMul(base,trs(-L*.3,top+r*.18,r*zz,0,r*.17,L*.32,r*.17,-Math.PI/2)),[.78,.4,.17]);}
+  else if(dc==='scope'){E(G.box,mMul(tb,trs(r*.35,dy+r*.12,-r*.36,0,r*.6,r*.16,r*.16)),[.12,.12,.11],{nocast:true});E(G.box,mMul(tb,trs(r*.66,dy+r*.12,-r*.36,0,.6,r*.12,r*.12)),[.55,.85,1],{emit:1,nocast:true});}
+  else if(dc==='dish'){E(G.cyl,mMul(tb,trs(-r*.15,dy+r*.2,0,0,r*.32,r*.08,r*.32)),[.75,.9,1],{emit:.3,nocast:true});}
+  else if(dc==='fins'){for(const zz of [-1,1])E(G.box,mMul(tb,trs(-r*.55,ty,zz*r*.55,0,r*.5,r*.08,r*.3)),rgb(t.dark),{nocast:true});}
   T(G.ring,trs(t.x,1.6,t.y,0,r*1.45,1,r*1.45),rgb(teamColor(t.team)),t.pid>=0?.95:.75);
   if(t.pid>=0&&t.buffs.shield>0)T(G.ring,trs(t.x,2,t.y,0,r*1.75,1,r*1.75),[.5,.83,1],.5+.3*Math.sin(now*11));
   if(t.pid>=0&&t.reload>0){const k=clamp(1-t.reload/(t.reloadTime*(t.buffs.rapid>0?.4:1)),0,1);T(G.ring,trs(t.x,2.2,t.y,0,r*1.62*k+2,1,r*1.62*k+2),[.95,.69,.2],.35);}
@@ -2921,14 +3626,14 @@ function render3D(){
   if(G.deco)DL.push({mesh:G.deco,M:IDM,col:[1,1,1],emit:0,alpha:1,cast:true,vcol:true});
   scenery3D();
   for(const t of tanks)if(t.alive)tank3D(t);
+  if(zone){const zc=zone.done?[.56,.76,.35]:zone.who===1?[.89,.33,.23]:[.95,.69,.2];
+    T(G.ring,trs(zone.x,1.4,zone.y,now*.3,zone.r,1,zone.r),zc,.85);
+    T(G.cyl,trs(zone.x,.6,zone.y,0,zone.r*Math.max(.02,zone.prog),.4,zone.r*Math.max(.02,zone.prog)),[.56,.76,.35],.35);
+    E(G.cyl,trs(zone.x,32,zone.y,0,1.6,64,1.6),[.75,.75,.7]);
+    E(G.box,trs(zone.x+11,56+Math.sin(now*3)*1.5,zone.y,0,20,12,1.2),zone.done?[.56,.76,.35]:zone.who===1?[.89,.33,.23]:[.95,.69,.2],{emit:.35});}
   for(const p of planes)if(p.alive)plane3D(p);
-  for(const p of pickups){
-    if(p.life<3&&Math.floor(p.t*8)%2)continue;
-    const c=rgb(PICK[p.k].c),by=16+Math.sin(p.t*4)*4;
-    E(G.box,trs(p.x,by,p.y,now*2,14,14,14),c,{emit:.45});
-    E(G.box,trs(p.x,by,p.y,now*2+Math.PI/4,9,15,9),[.08,.09,.06],{emit:.2,nocast:true});
-    T(G.ring,trs(p.x,1.4,p.y,0,20,1,20),c,.35+.2*Math.sin(p.t*6));
-  }
+  for(const p of pickups)pickup3D(p);
+  for(const w of wrecks3)wreck3D(w);
   for(const b of bombs){const k=b.t/b.max,c=rgb(teamColor(b.team));E(G.cyl,trs(b.x,6+150*k,b.y,0,3.4,10,3.4),[.1,.1,.09]);T(G.ring,trs(b.x,1.4,b.y,0,85*(1-k*.5),1,85*(1-k*.5)),c,.7);}
   for(const s2 of shells){const k=s2.t/s2.dur,gx=s2.x0+(s2.tx-s2.x0)*k,gy=s2.y0+(s2.ty-s2.y0)*k,hgt=shellHeight(s2),c=rgb(teamColor(s2.team));
     E(G.cyl,trs(gx,hgt+12,gy,0,4.5,7,4.5),[.16,.15,.13]);addPt(gx,hgt+12,gy,[1,.75,.4],.7,14,true);
@@ -3033,8 +3738,11 @@ function drawTouch(){
 
 let last=performance.now();
 function frame(t){
+  if(batt&&t-last<31){requestAnimationFrame(frame);return;}
   const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
-  try{update(dt);render();}catch(err){console.error(err);}
+  if(autoQ&&state==='play'&&gfx!=='perf'&&!document.hidden){const lim=batt?1/24:1/40;slowT=dt>lim?slowT+dt:Math.max(0,slowT-dt*.5);
+    if(slowT>4){slowT=0;gfx=gfx==='ultra'?'high':'perf';store.set('sf_gfx',gfx);resize();initWeather();syncMenu();toast('Graphics set to '+(gfx==='high'?'High':'Smooth')+' to keep the game smooth','#a9a38b');}}
+  try{update(dt);if(!shakeOn)shake=0;render();}catch(err){console.error(err);}
   requestAnimationFrame(frame);
 }
 
@@ -3054,20 +3762,59 @@ function syncMenu(){
   document.querySelectorAll('[data-c0]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c0===cls[0])));
   document.querySelectorAll('[data-c1]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c1===cls[1])));
   document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===gfx)));
+  document.querySelectorAll('[data-aq]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.aq==='1')===autoQ)));
+  document.querySelectorAll('[data-bs]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.bs==='1')===batt)));
+  document.querySelectorAll('[data-mu]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mu==='1')===musicOn)));
+  document.querySelectorAll('[data-shk]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.shk==='1')===shakeOn)));
+  document.querySelectorAll('[data-cb]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.cb==='1')===cbMode)));
+  document.querySelectorAll('[data-vib]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vib==='1')===vibeOn)));
+  document.querySelectorAll('[data-dz]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dz===deadZ)));
+  document.querySelectorAll('[data-af]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.af==='1')===autoFireM)));
+  $('afField').hidden=aimMode==='auto';syncCtl();
+  for(const pid of [0,1]){const v=+$('cn'+pid).value,c=CANNONS[v];$('cn'+pid+'Hint').textContent=c?c.n+': '+c.d:'Standard cannon: no special effect. Buy cannons in Shop, then Armory.';}$('volIn').value=vol;$('volTxt').textContent=vol+'%';
+  document.querySelectorAll('[data-d]').forEach(b=>{b.title={recruit:'Rewards ×0.8',veteran:'Rewards ×1',ace:'Rewards ×1.4'}[b.dataset.d];});
   document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cam===camMode)));
   $('camHint').textContent=no3D?'3D is not supported on this device, so the game uses top-down 2D.':camMode==='3d'?'3D view with height, sunlight and shadows.':'Classic top-down view. Lightest on older phones.';
-  $('modeHint').textContent=HINTS[mode];
+  $('modeHint').textContent=HINTS[mode]+(mode!=='solo'&&touchMode&&Math.min(innerWidth,innerHeight)<520?' Tip: two players on one small phone is cramped. A tablet or two gamepads works much better.':'');
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===objective)));$('objHint').textContent=OBJ_HINT[objective];$('objField').hidden=mode==='versus';$('fairField').hidden=mode!=='versus';document.querySelectorAll('[data-fair]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fair==='1')===fairVs)));
   $('squadLbl').textContent=mode==='versus'?'AI wingmen per team':'AI wingmen on your team';
   $('skillLbl').textContent=mode==='versus'?'AI wingmen skill':'Enemy skill';
   $('c0Lbl').textContent=mode==='solo'?'Your tank':'Player 1 tank';
   $('c1Field').hidden=mode==='solo';
   $('c0Hint').textContent=CLASSES[cls[0]];$('c1Hint').textContent=CLASSES[cls[1]];
+  fillTankSelects();$('c0Stats').innerHTML=statsHtml(cls[0]);$('c1Stats').innerHTML=statsHtml(cls[1]);
+  document.querySelectorAll('[data-mt]').forEach(b=>{const on=b.dataset.mt===menuTab;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on));});
+  document.querySelectorAll('[data-mtab]').forEach(el=>el.hidden=el.dataset.mtab!==menuTab);
 }
+/* Tank stats shown under the tank picker, so tanks can be compared before deploying */
+const ALLT=()=>FREE.concat(GARAGE.map(g=>g.id)).map(k=>TYPES[k]);
+function statsHtml(k){const T0=TYPES[k];if(!T0)return '';const A=ALLT(),mx=f=>Math.max(...A.map(f));
+  const l=wkOf(k),T=Object.assign({},T0,{hp:Math.round(T0.hp*(1+.08*l[1])),speed:Math.round(T0.speed*(1+.06*l[0])),reload:T0.reload*Math.pow(.94,l[2])});
+  const row=(lb,v,m,txt)=>'<div class="sbar"><span>'+lb+'</span><i><b style="width:'+Math.round(clamp(v/m,.04,1)*100)+'%"></b></i><em>'+txt+'</em></div>';
+  return row('Armor',T.hp,mx(t=>t.hp)*1.4,T.hp)+row('Speed',T.speed,mx(t=>t.speed)*1.3,T.speed)+row('Fire rate',1/T.reload,mx(t=>1/t.reload)/.734,(1/T.reload).toFixed(1)+'/s')+row('Damage',T.dmg*(T.rocket?2:1),mx(t=>t.dmg*(t.rocket?2:1)),Math.round(T.dmg*(T.rocket?2:1)))+row('Range',T.range,mx(t=>t.range),T.range);}
+let menuTab=store.get('sf_mtab','battle');if(!['battle','events','settings','guide'].includes(menuTab))menuTab='battle';
+document.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>{menuTab=b.dataset.mt;store.set('sf_mtab',menuTab);syncMenu();}));
+document.querySelectorAll('[data-fair]').forEach(b=>b.addEventListener('click',()=>{fairVs=b.dataset.fair==='1';store.set('sf_fair',fairVs);syncMenu();}));
+document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{objective=b.dataset.o;store.set('sf_obj',objective);syncMenu();}));
+$('evMini').addEventListener('click',()=>{menuTab='events';store.set('sf_mtab',menuTab);syncMenu();});
 document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;store.set('sf_mode',mode);syncMenu();}));
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{squad=+b.dataset.s;store.set('sf_squad',squad);syncMenu();}));
 document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{diffKey=b.dataset.d;store.set('sf_diff',diffKey);syncMenu();}));
 document.querySelectorAll('[data-c0]').forEach(b=>b.addEventListener('click',()=>{cls[0]=b.dataset.c0;store.set('sf_cls0',cls[0]);syncMenu();}));
 document.querySelectorAll('[data-c1]').forEach(b=>b.addEventListener('click',()=>{cls[1]=b.dataset.c1;store.set('sf_cls1',cls[1]);syncMenu();}));
+document.querySelectorAll('[data-aq]').forEach(b=>b.addEventListener('click',()=>{autoQ=b.dataset.aq==='1';store.set('sf_autoq',autoQ);syncMenu();}));
+const bindSet=(attr,fn)=>document.querySelectorAll('['+attr+']').forEach(b=>b.addEventListener('click',()=>{fn(b.getAttribute(attr));syncMenu();}));
+bindSet('data-ctl',v=>{ctlShow=v;store.set('sf_ctl',v);});
+for(const pid of [0,1])$('cn'+pid).addEventListener('change',()=>syncMenu());
+$('btnBug').addEventListener('click',()=>{const txt='Steel Fang problem report\nVersion 16\nDevice: '+navigator.userAgent.slice(0,160)+'\nScreen: '+innerWidth+'x'+innerHeight+'\nGraphics: '+gfx+' · Camera: '+camMode+'\nWhat happened: ';const a=document.createElement('a');a.href='https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();});
+bindSet('data-shk',v=>{shakeOn=v==='1';store.set('sf_shake',shakeOn);});
+bindSet('data-cb',v=>{cbMode=v==='1';store.set('sf_cb',cbMode);mmDirty=true;});
+bindSet('data-vib',v=>{vibeOn=v==='1';store.set('sf_vibe',vibeOn);if(vibeOn)buzz(40);});
+bindSet('data-dz',v=>{deadZ=v;store.set('sf_dead',v);});
+bindSet('data-af',v=>{autoFireM=v==='1';store.set('sf_af',autoFireM);});
+$('volIn').addEventListener('input',e=>{vol=clamp(+e.target.value,0,100);store.set('sf_vol',vol);if(master)master.gain.value=muted?0:.5*vol/100;$('volTxt').textContent=vol+'%';});
+document.querySelectorAll('[data-mu]').forEach(b=>b.addEventListener('click',()=>{musicOn=b.dataset.mu==='1';store.set('sf_music',musicOn);syncMenu();}));
+document.querySelectorAll('[data-bs]').forEach(b=>b.addEventListener('click',()=>{batt=b.dataset.bs==='1';store.set('sf_batt',batt);syncMenu();}));
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gfx=b.dataset.g;store.set('sf_gfx',gfx);resize();initWeather();syncMenu();}));
 document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>{camMode=b.dataset.cam;if(camMode==='3d'&&!G&&!init3D()){no3D=true;camMode='2d';}store.set('sf_cam',camMode);syncMenu();}));
 let tiltNoSensor=false;
@@ -3077,12 +3824,20 @@ function chooseTilt(){
 }
 document.querySelectorAll('[data-aim]').forEach(b=>b.addEventListener('click',()=>{aimMode=b.dataset.aim;store.set('sf_aim',aimMode);syncMenu();}));
 document.querySelectorAll('[data-steer]').forEach(b=>b.addEventListener('click',()=>{steer=b.dataset.steer;store.set('sf_steer',steer);if(steer==='tilt')chooseTilt();syncMenu();}));
-$('btnStart').addEventListener('click',()=>{if(steer==='tilt')enableTilt();tilt.cx=null;newGame();});
+$('btnStart').addEventListener('click',()=>{if(steer==='tilt')enableTilt();tilt.cx=null;try{localStorage.removeItem('sf_run');}catch(e){}newGame();});
+function savedRun(){const r=store.get('sf_run',null);if(!r||typeof r!=='object'||!(r.wave>1)||Date.now()-r.t>14*86400000)return null;return r;}
+function showCont(){const r=savedRun();$('btnCont').hidden=!r;if(r)$('btnCont').textContent='Continue wave '+r.wave+' ('+({solo:'Solo',coop:'Co-op'}[r.mode]||'Solo')+(r.objective&&r.objective!=='survival'?', '+(r.objective==='defend'?'Base Defense':'Capture Zone'):'')+')';}
+$('btnCont').addEventListener('click',()=>{const r=savedRun();if(!r)return;mode=r.mode==='coop'?'coop':'solo';objective=['survival','defend','capture'].includes(r.objective)?r.objective:'survival';if(DIFF[r.diffKey])diffKey=r.diffKey;squad=clamp(r.squad|0,0,3);for(const i of [0,1])if(r.cls&&tankOk(r.cls[i]))cls[i]=r.cls[i];syncMenu();if(steer==='tilt')enableTilt();tilt.cx=null;newGame(r);});
 $('btnShop').addEventListener('click',()=>openShop());
 $('btnOverShop').addEventListener('click',()=>openShop());
 $('btnShopClose').addEventListener('click',closeShop);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{confirmBuy=-1;setShopTab(b.dataset.tab);renderShop();}));
 $('tabCannons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy!=null)buyCannon(+b.dataset.buy);else if(b.dataset.eq!=null)equipCannon(+b.dataset.eq,+b.dataset.p);});
+$('tabWorkshop').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b)buyWk(+b.dataset.wk);});
+$('tabWorkshop').addEventListener('change',e=>{if(e.target.id==='wkSel'){wkTank=e.target.value;renderWorkshop();}});
+$('tabTanks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tbuy)buyTank(b.dataset.tbuy);else if(b.dataset.tuse)useTank(b.dataset.tuse,+b.dataset.p);});
+for(const p of [0,1])$('tk'+p).addEventListener('change',e=>{const v=e.target.value;if(tankOk(v)){cls[p]=v;store.set('sf_cls'+p,v);}syncMenu();});
+$('btnGarage').addEventListener('click',()=>openShop('tanks'));
 $('tabSupplies').addEventListener('click',e=>{const b=e.target.closest('button[data-sup]');if(b)buySupply(b.dataset.sup);});
 $('packGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-pack]');if(b)openPay(b.dataset.pack);});
 $('btnPayBack').addEventListener('click',()=>{showOnly('shopScr');setShopTab('packs');});
@@ -3090,10 +3845,56 @@ $('btnHaveCode').addEventListener('click',()=>{showOnly('shopScr');setShopTab('r
 $('btnCopyOrder').addEventListener('click',e=>copyText($('payOrder').textContent,e.currentTarget));
 $('btnRedeem').addEventListener('click',()=>redeem($('giftIn').value));
 for(const pid of [0,1])$('cn'+pid).addEventListener('change',e=>{const v=+e.target.value;if(v===-1||wallet.owned.includes(v)){wallet.equip[pid]=v;saveWallet();}});
-$('payPhone').textContent=PAY.phone;
+$('btnBackup').addEventListener('click',e=>{const c=makeBackup();const btn=e.currentTarget;
+  try{navigator.clipboard.writeText(c).then(()=>{$('backupMsg').textContent='Backup code copied. Paste it somewhere safe, such as a message to yourself.';},()=>{$('restoreIn').value=c;$('backupMsg').textContent='Copy the code shown in the box below and keep it safe.';});}catch(err){$('restoreIn').value=c;$('backupMsg').textContent='Copy the code shown in the box below and keep it safe.';}});
+$('btnBackupFile').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeBackup()],{type:'text/plain'}));a.download='steel-fang-backup-'+wallet.pid+'.txt';document.body.appendChild(a);a.click();a.remove();$('backupMsg').textContent='Backup file saved to your downloads.';}catch(e){$('backupMsg').textContent='Saving a file is blocked here. Use Copy backup code instead.';}});
+/* Install as an app (Android, Windows, Mac Chrome/Edge) or show the iPhone/iPad steps */
+let installEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!standalone())$('installBox').hidden=false;});
+window.addEventListener('appinstalled',()=>{$('installBox').hidden=true;toast('Steel Fang installed','#8fc25a');});
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){if(!standalone()&&/github\.io$/.test(location.hostname))$('installBox').hidden=false;}
+$('btnInstall').addEventListener('click',async()=>{
+  if(installEvt){installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;$('installBox').hidden=true;}
+  else $('installTip').textContent='On iPhone or iPad: tap the Share button in Safari, then Add to Home Screen. It then opens like an app and works offline.';
+});
+$('btnCloud').addEventListener('click',()=>{cloudStart();openShop('redeem');});
+/* The Google window must open straight from the tap (browsers block late pop-ups), so the sign-in library is loaded in advance */
+$('btnSignIn').addEventListener('click',()=>{
+  if(!cloud.on){cloudSay('Getting Google sign-in ready…');cloudStart().then(()=>{if(cloud.on)cloudSay('Ready. Tap Sign in with Google again.');});return;}
+  cloudSay('Opening Google sign-in…');
+  window.SFCloud.signIn().then(()=>cloudSay('')).catch(e=>{const c=e&&e.code||'';cloudSay(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'Sign-in was closed before finishing.':c==='auth/popup-blocked'?'Your browser blocked the Google window. Allow pop-ups for this site, then try again.':c==='auth/unauthorized-domain'?'This website is not yet allowed in Firebase (add it under Authorized domains).':c==='auth/network-request-failed'?'No internet connection. Try again when you are online.':'Sign-in did not work. Please try again.');});
+});
+$('btnSignOut').addEventListener('click',async()=>{try{clearTimeout(cloud.timer);await cloudPush();await window.SFCloud.signOut();}catch(e){}cmeta.set({});cloud.user=null;renderCloud();cloudSay('Signed out. Your progress stays on this device and in your cloud save.');});
+$('btnSyncNow').addEventListener('click',()=>{clearTimeout(cloud.timer);cloudSay('Saving…');cloudPush();});
+let delArm=0;
+$('btnCloudDel').addEventListener('click',async()=>{
+  if(Date.now()-delArm>10000){delArm=Date.now();cloudSay('Tap Delete cloud save again to permanently delete your cloud save. Progress on this device is kept.');return;}
+  try{await window.SFCloud.remove(cloud.user.uid);await window.SFCloud.signOut();cmeta.set({});cloud.user=null;renderCloud();cloudSay('Your cloud save was deleted and you are signed out.');}catch(e){cloudSay('Could not delete right now. Try again when you are online.');}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloud.user&&cmeta.get().dirty){clearTimeout(cloud.timer);cloudPush();}});
+$('btnBkNudge').addEventListener('click',()=>{openShop('redeem');setTimeout(()=>$('btnBackup').scrollIntoView({block:'center'}),60);});
+$('btnRestore').addEventListener('click',()=>restoreBackup($('restoreIn').value));
+$('restoreIn').addEventListener('input',()=>{confirmRestore=false;});
+$('btnShowUpi').addEventListener('click',()=>{$('payUpi').textContent='UPI ID: '+PAY.upiId;$('payUpi').hidden=false;$('btnShowUpi').hidden=true;});
+$('utrIn').addEventListener('input',checkUtr);
+$('btnSendPay').addEventListener('click',sendPayment);
+if(walletTampered){$('tamperNote').hidden=false;writeWallet();}
+/* Ask the browser to keep this game's save even when storage runs low */
+if(APP_STORE)$('tabBtnPacks').hidden=true;
+$('updBar').addEventListener('click',()=>location.reload());
+$('coachSkip').addEventListener('click',tutEnd);
+if(window.top!==window)$('btnBackupFile').hidden=true;else $('legal').hidden=false;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
+if(CLOUD_CFG){renderCloud();if(cmeta.get().uid)cloudStart();else setTimeout(cloudStart,3000);}
+updNudge();
+if(welcome)setTimeout(()=>toast('Welcome! Here are '+SETTINGS.welcomeGems+' free gems: enough for your first new tank in the Shop','#7fd3ff'),900);
 $('btnRetry').addEventListener('click',()=>{if(steer==='tilt')enableTilt();tilt.cx=null;newGame();});
 $('btnMenu').addEventListener('click',initMenu);
-$('btnQuit').addEventListener('click',initMenu);
+let quitArm=0;
+$('btnQuit').addEventListener('click',()=>{
+  if(campaign()&&wave>1&&now-quitArm>3){quitArm=now;$('btnQuit').textContent='Tap again to quit (you can continue from wave '+wave+')';return;}
+  quitArm=0;$('btnQuit').textContent='Main menu';initMenu();});
 $('btnResume').addEventListener('click',resume);
 $('btnPause').addEventListener('click',()=>{ensureAudio();pause();});
 $('btnSound').addEventListener('click',()=>{ensureAudio();setMuted(!muted);});
@@ -3104,6 +3905,6 @@ requestAnimationFrame(frame);
 })();
 </script>
 <script>
-if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return;}const b=document.getElementById('updBar');if(b)b.hidden=false;});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});});}
 </script>
 </html>
